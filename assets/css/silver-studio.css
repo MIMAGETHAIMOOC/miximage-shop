@@ -999,6 +999,50 @@ section.sec { padding-top: 44px; scroll-margin-top: 76px; }
   box-shadow: 0 3px 8px rgba(15, 22, 34, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 .footer-links a:hover { background: var(--gun-grad); color: #fff; }
+.social-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+.soc-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--plate-grad);
+  border: 1px solid rgba(15, 22, 34, 0.22);
+  box-shadow:
+    0 5px 12px rgba(15, 22, 34, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 0 rgba(15, 22, 34, 0.16);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.soc-btn:hover {
+  transform: translateY(-2px);
+  background: var(--gun-grad);
+  color: #f4f7fb;
+  border-color: #0e1217;
+  box-shadow: var(--shadow-gun);
+}
+.soc-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-well-sm);
+}
+.soc-btn.soc-fb:hover { background: linear-gradient(150deg, #2b7df5, #1458c4); border-color: #0f4499; }
+.soc-btn.soc-yt:hover { background: linear-gradient(150deg, #f23c3c, #b91c1c); border-color: #8f1616; }
+.soc-btn.soc-ln:hover { background: linear-gradient(155deg, var(--line-green-hi), var(--line-green-lo)); border-color: #056b30; }
+.soc-btn.soc-call:hover { background: linear-gradient(150deg, #1f2937, #0b0f16); border-color: #0b0f16; color: #4ade80; }
+.soc-btn svg { width: 19px; height: 19px; display: block; }
+.footer-tel {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px dashed rgba(15, 22, 34, 0.32);
+}
+.footer-tel:hover { border-bottom-style: solid; }
 .footer-qr {
   text-align: center;
   padding: 14px;
