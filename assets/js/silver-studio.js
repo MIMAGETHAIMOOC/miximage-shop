@@ -15,8 +15,6 @@ window.MIX_CONFIG = {
   hours: '10:00–22:00 น. ทุกวัน',
   youtubeChannel: 'https://www.youtube.com/@mixnattanont',
   briefUrl: 'https://brief.miximage.shop/',
-  artStudioUrl: 'https://art.miximage.shop/',
-  lyricStudioUrl: 'https://lyric.miximage.shop/',
   // ImgZ.io Album: https://imgz.io/album/miximage-shop.iiJV
   media: {
     logo: 'https://s.imgz.io/2026/12/19/miximage-logo-nattanont6f3e8774f2979151.png',
