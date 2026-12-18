@@ -1,1115 +1,1241 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<link rel="icon" type="image/jpeg" href="assets/images/logo-audio.jpg">
-<title>MIX IMAGE ART&amp;AUDIO | หน้า 2: บริการรับทำเพลงและดนตรีประกอบ AI เชิงพาณิชย์ 100% (Street Editorial)</title>
-<meta name="description" content="ร้านสร้างภาพ MIX IMAGE ART&AUDIO บริการรับทำเพลงโฆษณา Jingle แบรนด์ เพลงเต็มเชิงพาณิชย์ เพลงของขวัญโอกาสพิเศษ และ AI Audio Mastering 24-bit ลิขสิทธิ์แท้ 100%">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เพลง &amp; VDO | MIX IMAGE ART&amp;AUDIO — คลิปสั้น โปรโมทสินค้า MV และบรีฟผลิตเพลง</title>
+<meta name="description" content="สตูดิโอเพลง AI และ VDO โดย MIX IMAGE ART&AUDIO แยกครบ 4 หมวด: คลิปสั้น โปรโมทสินค้า ตัวอย่าง MV และ MV เต็มเพลง พร้อมใบรับงานผลิตเพลง (brief.miximage.shop) กรอก เซฟเป็น JPG/PDF และส่ง LINE @919zkplo">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miximage.shop/music.html">
+<meta property="og:title" content="เพลง & VDO Studio — MIX IMAGE ART&AUDIO">
+<meta property="og:description" content="คลิปสั้น · โปรโมทสินค้า · ตัวอย่าง MV · MV เต็มเพลง · ฟอร์มบรีฟผลิตเพลงออนไลน์">
+<meta property="og:image" content="https://s.imgz.io/2026/12/19/audio-ai-pipeline-1cf1cc5815be90b8c.jpg">
+<link rel="icon" type="image/png" href="https://s.imgz.io/2026/12/19/miximage-logo-nattanont6f3e8774f2979151.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!--
-  ===================================================================
-  MIX IMAGE ART&AUDIO — หน้าที่ 2: บริการรับทำเพลงและดนตรีประกอบ AI
-  โครงสร้าง: Street Editorial Card Architecture (_Street_Editorial_20_HTML_.html)
-  พร้อมนำไปให้ Antigravity ปรับแต่งต่อได้ทันที:
-    1. แก้สี/ธีมหลัก           -> :root CSS Variables ด้านล่าง
-    2. แก้ข้อมูลร้าน/LINE OA   -> const SHOP ใน <script>
-    3. แก้หมวดหมู่และสีการ์ด    -> const CATS ใน <script>
-    4. แก้เพลย์ลิสต์ 6 เพลงหลัก -> const TRACKS ใน <script>
-    5. เพิ่ม/ลด/แก้การ์ดทั้งหมด -> const ITEMS ใน <script> (6 ผลงาน YouTube + 4 แพ็กเกจเพลง + 4 มาตรฐานเสียง)
-  ===================================================================
--->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/silver-studio.css">
 <style>
-:root{
-  --bg:#0a0a0d;
-  --line:rgba(255,255,255,.09);
-  --text:#f4f4f7;
-  --muted:#9a9aab;
-  --accent:178,128,255;
-  --lineg:6,199,85;
-  --pink:255,74,116;
-  --cyan:84,170,255;
-  --mint:38,214,164;
+/* ===== HERO SHOWREEL PLAYER ===== */
+.music-hero { padding: 30px 0 6px; }
+.music-hero-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 20px;
+  align-items: stretch;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Kanit',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  color:var(--text);
-  line-height:1.6;
-  min-height:100vh;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
+.mhero-left, .mhero-player {
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mhero-left h1 {
+  font-size: clamp(26px, 3.6vw, 39px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  text-shadow: var(--engrave-deep);
+}
+.mhero-left p.lead { font-size: 14.5px; color: var(--ink-muted); }
+.hero-cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hcat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--well-bg);
+  border: 1px solid rgba(15,22,34,0.16);
+  box-shadow: var(--shadow-well-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.hcat:hover { background: var(--gun-grad); color: #fff; }
+.hcat .hi {
+  width: 26px; height: 26px; border-radius: 7px;
+  background: var(--gun-grad); color: #fff;
+  display: grid; place-items: center; font-size: 12px; flex-shrink: 0;
+}
+.hcat:hover .hi { background: rgba(255,255,255,0.18); }
+
+.player-screen {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1.5px solid rgba(15,22,34,0.28);
+  box-shadow: 0 10px 24px rgba(10,14,22,0.24);
+  background: #0d1117;
+}
+.player-screen iframe, .player-screen .yt-lite { aspect-ratio: 16 / 9; width: 100%; border: 0; display: block; }
+.playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  max-height: 224px;
+  overflow-y: auto;
+}
+.pl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: var(--plate-grad-soft);
+  box-shadow: 0 2px 5px rgba(15,22,34,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+.pl-item:hover { background: var(--plate-grad-hover); }
+.pl-item.on {
+  background: var(--gun-grad);
+  color: #f3f6fa;
+  box-shadow: var(--shadow-gun);
+}
+.pl-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-sub { font-size: 11px; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-dur { font-family: var(--font-mono); font-size: 11px; flex-shrink: 0; opacity: 0.85; }
+@media (max-width: 940px) {
+  .music-hero-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== VDO LIBRARY (4 CATEGORIES) ===== */
+.vdo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1020px) { .vdo-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .vdo-grid { grid-template-columns: 1fr; } }
+
+.vcard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg);
+  overflow: hidden;
   background:
-    radial-gradient(900px 520px at 88% -8%,rgba(84,120,255,.32),transparent 62%),
-    radial-gradient(760px 520px at -8% 6%,rgba(178,128,255,.20),transparent 62%),
-    var(--bg);
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px),
+    var(--plate-grad);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.08;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+.vcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+.vcard[hidden] { display: none; }
+.vcard-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.vcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.vcard h3 { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); text-shadow: var(--engrave-shadow); }
+.vcard p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+.vcard-foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid rgba(15,22,34,0.1); }
+.cat-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--well-bg);
+  color: var(--ink);
+  border: 1px solid rgba(15,22,34,0.16);
+  box-shadow: var(--shadow-well-sm);
 }
-a{color:inherit;text-decoration:none}
-.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:20px 20px 96px}
 
-/* [ANTIGRAVITY ZONE: TOP NAVIGATION] */
-.nav{
-  position:sticky;top:12px;z-index:40;
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
-  padding:10px 16px;margin-bottom:34px;
-  border:1px solid var(--line);border-radius:16px;
-  background:rgba(12,12,16,.88);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+/* ===== SERVICE PACKAGES ===== */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
-.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.35);padding:2px;flex-shrink:0}
-.brand b{display:block;font:600 18px/1.2 'Kanit','Anton',sans-serif;letter-spacing:.02em;color:#fff}
-.brand small{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
-.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#0c0c10}
-.tabs a{padding:7px 13px;border-radius:9px;font-size:13.5px;line-height:1.35;color:var(--muted);transition:.2s}
-.tabs a:hover{color:var(--text)}
-.tabs a[aria-current="page"]{background:rgb(var(--accent));color:#0a0a0d;font-weight:600;box-shadow:0 8px 20px -8px rgba(var(--accent),.9)}
-.nav-links{display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;color:#d0d0dc}
-.nav-links a:hover{color:rgb(var(--accent))}
+@media (max-width: 1020px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pkg-grid { grid-template-columns: 1fr; } }
+.pkg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--plate-grad);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-card);
+}
+.pkg-card h3 { font-size: 16.5px; color: var(--ink); text-shadow: var(--engrave-shadow); }
+.pkg-price { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--ink); text-shadow: var(--engrave-deep); }
+.pkg-card ul { list-style: none; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.pkg-card li::before { content: "▪ "; font-weight: 700; color: var(--ink); }
 
-/* [ANTIGRAVITY ZONE: HERO 2-COLUMN] */
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
-.hero-box{
-  position:relative;display:flex;flex-direction:column;justify-content:space-between;
-  padding:28px 26px;border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(180deg,#17171d,#111116);overflow:hidden;
+/* ===== INTEGRATED MUSIC BRIEF (brief.miximage.shop) ===== */
+.brief-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
 }
-.hero-box::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:rgb(var(--c,var(--accent)))}
-.kicker{margin-bottom:12px;font:600 12.5px/1.45 'Kanit','JetBrains Mono',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:rgb(var(--accent))}
-.shop-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);width:fit-content;max-width:100%}
-.shop-chip img{width:38px;height:32px;object-fit:contain;flex-shrink:0}
-.shop-chip b{display:block;font-size:13.5px;line-height:1.35;color:#fff}
-.shop-chip small{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
-h1{font-family:'Anton','Kanit',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-size:clamp(38px,5.8vw,72px)}
-h1 span{color:transparent;-webkit-text-stroke:1.5px #fff}
-.sub-headline{margin-top:10px;font-size:clamp(20px,2.5vw,27px);font-weight:600;line-height:1.35}
-.sub-headline em{font-style:normal;color:rgb(var(--accent))}
-.lead{margin-top:12px;color:#d2d2df;font-size:15px;line-height:1.65}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.pill{padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.4}
-.pill b{color:rgb(var(--accent));font-weight:600}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.brief-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.brief-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  padding: 9px 14px;
+  margin-bottom: 14px;
+}
 
-/* Interactive Studio YouTube Player + 6-Track Playlist inside Hero Right Card */
-.player-frame{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
-.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;font-size:12.5px;color:var(--muted)}
-.playlist{display:grid;gap:6px;max-height:240px;overflow-y:auto;padding-right:4px}
-.titem{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:9px 12px;border:1px solid var(--line);border-radius:11px;
-  background:#0b0b0f;cursor:pointer;transition:.2s;
+.brief-sheet {
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: var(--r-xl);
+  background: linear-gradient(160deg, #f5f7fa 0%, #e4e9f0 55%, #d5dce6 100%);
+  border: 1.5px solid rgba(15,22,34,0.24);
+  box-shadow: var(--shadow-plate);
 }
-.titem:hover{border-color:rgba(var(--accent),.5)}
-.titem.active{border-color:rgb(var(--accent));background:rgba(var(--accent),.14)}
-.tplay{
-  width:28px;height:28px;border-radius:50%;background:rgba(var(--pink),.18);
-  color:rgb(var(--pink));display:grid;place-items:center;font-size:11px;flex-shrink:0;
+.brief-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid rgba(15,22,34,0.2);
 }
-.titem.active .tplay{background:rgb(var(--accent));color:#0a0a0d;font-weight:700}
-.tdur{font:500 12px/1.3 'JetBrains Mono','Kanit',sans-serif;color:rgb(var(--accent));white-space:nowrap}
+.brief-title-grp { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brief-title-grp img { height: 42px; width: auto; mix-blend-mode: multiply; }
+.brief-title-grp h3 { font-size: 21px; font-weight: 700; color: var(--ink); text-shadow: var(--engrave-deep); }
+.brief-title-grp p { font-size: 12.5px; color: var(--ink-muted); }
+.brief-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 150px));
+  gap: 8px;
+}
+.brief-sec {
+  padding: 15px;
+  margin-bottom: 14px;
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.48);
+  border: 1px solid rgba(15,22,34,0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.brief-sec-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(15,22,34,0.12);
+}
+.brief-sec-hd h4 { font-size: 15px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brief-sec-hd span.en { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); text-transform: uppercase; }
 
-/* [ANTIGRAVITY ZONE: MARQUEE] */
-.marquee{overflow:hidden;margin:28px 0;padding:12px 0;border-block:1px solid var(--line);background:rgba(255,255,255,.02)}
-.track{display:flex;width:max-content;animation:slide 40s linear infinite;font:600 19px/1.35 'Kanit','Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.28)}
-.track span{white-space:nowrap;padding-right:40px}
-.track span::after{content:"\2726";margin-left:40px;color:rgb(var(--accent))}
-@keyframes slide{to{transform:translateX(-50%)}}
+.bgrid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.bgrid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.bchip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,22,34,0.2);
+  background: #e1e7ee;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 4px rgba(15,22,34,0.08);
+  transition: all 0.14s ease;
+}
+.bchip:hover { background: #eef2f6; color: var(--ink); }
+.bchip[aria-pressed="true"] {
+  background: var(--gun-grad);
+  color: #f4f7fb;
+  border-color: #0e1217;
+  box-shadow: var(--shadow-gun);
+}
 
-/* [ANTIGRAVITY ZONE: SECTION HEADERS] */
-.sec{margin-top:52px;scroll-margin-top:88px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
-.sec-head h2{font:700 clamp(24px,3.6vw,38px)/1.25 'Kanit',sans-serif;letter-spacing:.01em;color:#fff}
-.sec-head h2 span{color:rgb(var(--accent));-webkit-text-stroke:0}
-.sec-head p{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:620px}
+.delivery-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  align-items: start;
+}
+.check-list { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #e5eaf0;
+  border: 1px solid rgba(15,22,34,0.14);
+  font-size: 13px;
+  cursor: pointer;
+}
+.check-item input { width: 16px; height: 16px; accent-color: #171d26; }
+.price-box {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prow {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.prow.total {
+  padding-top: 9px;
+  margin-top: 3px;
+  border-top: 1.5px solid rgba(15,22,34,0.2);
+  font-weight: 700;
+  font-size: 15px;
+}
+.prow.total .bal { font-family: var(--font-mono); font-size: 20px; text-align: right; color: var(--ink); }
 
-/* [ANTIGRAVITY ZONE: STREET EDITORIAL TOOLBAR & FILTERS] */
-.bar{display:grid;gap:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.lbl{margin-right:4px;font:600 13px/1.4 'Kanit','JetBrains Mono',sans-serif;letter-spacing:.03em;color:var(--muted)}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:#0c0c10}
-.seg button{font:500 13.5px/1.35 'Kanit',sans-serif;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:7px 14px;cursor:pointer;transition:.2s}
-.seg button:hover{color:var(--text)}
-.seg button[aria-pressed="true"]{background:rgb(var(--accent));color:#0a0a0d;font-weight:600;box-shadow:0 8px 20px -8px rgba(var(--accent),.9)}
-.note{font-size:13.5px;line-height:1.5;color:var(--muted)}
-.fchip{font:500 13.5px/1.35 'Kanit',sans-serif;color:#d9d9e2;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s}
-.fchip i{font-style:normal;opacity:.65;margin-left:6px}
-.fchip:hover{border-color:rgba(var(--c),.7)}
-.fchip[aria-pressed="true"]{background:rgba(var(--c),.18);border-color:rgb(var(--c));color:#fff}
-input[type=search]{flex:1 1 220px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:#0c0c10;color:var(--text);font:400 14px/1.4 'Kanit',sans-serif;outline:0}
-input[type=search]:focus{border-color:rgb(var(--accent))}
-.count{font-size:13.5px;color:var(--muted)}
+.brief-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15,22,34,0.15);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 14px/1.35 'Kanit',sans-serif;color:var(--text);background:#1c1c24;border:1px solid var(--line);border-radius:11px;padding:10px 16px;cursor:pointer;transition:.2s;text-align:center}
-.btn:hover{border-color:rgba(255,255,255,.3)}
-.btn.primary{flex:1;background:rgb(var(--c,var(--accent)));border-color:transparent;color:#0a0a0d;font-weight:600}
-.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.primary.done{background:#35d489}
-.btn.line{background:rgb(var(--lineg));border-color:transparent;color:#fff;font-weight:600}
-.btn.line:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn:focus-visible,.fchip:focus-visible,.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#copyAll{margin-left:auto}
+.brief-submit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
 
-/* Tips */
-.tips{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
-.tips summary{cursor:pointer;padding:14px 18px;font-weight:500;font-size:14.5px;list-style:none}
-.tips summary::-webkit-details-marker{display:none}
-.tips summary::before{content:"+";display:inline-block;width:22px;color:rgb(var(--accent));font-weight:600}
-.tips[open] summary::before{content:"\2013"}
-.tips ol{padding:0 22px 18px 44px;color:#cfcfda;font-size:14px;line-height:1.6}
-.tips li{margin:4px 0}
+.brief-modal {
+  position: fixed; inset: 0; z-index: 210;
+  display: none; place-items: center; padding: 18px;
+  background: rgba(12,16,22,0.82); backdrop-filter: blur(8px);
+}
+.brief-modal.on { display: grid; }
+.brief-modal-box {
+  width: 100%; max-width: 680px;
+  padding: 20px; border-radius: var(--r-xl);
+  background: var(--plate-grad);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.5);
+}
+.brief-modal pre {
+  margin: 12px 0;
+  padding: 12px;
+  max-height: 55vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
 
-/* [ANTIGRAVITY ZONE: STREET EDITORIAL CARDS (.grid > .card)] */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px;margin-top:22px}
-.card{
-  position:relative;display:flex;flex-direction:column;gap:12px;
-  padding:20px 18px 18px;border:1px solid var(--line);border-radius:18px;
-  background:linear-gradient(180deg,#17171d,#111116);overflow:hidden;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
+@media (max-width: 860px) {
+  .brief-meta { grid-template-columns: 1fr 1fr; width: 100%; }
+  .bgrid-3, .bgrid-2, .delivery-split { grid-template-columns: 1fr; }
 }
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:rgb(var(--c))}
-.card:hover{transform:translateY(-3px);border-color:rgba(var(--c),.55);box-shadow:0 18px 44px -22px rgba(var(--c),.75)}
-.top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
-.num{font:400 28px/1 'Anton',sans-serif;letter-spacing:.02em;color:rgb(var(--c));flex-shrink:0}
-.tag{padding:5px 10px;border-radius:8px;background:rgba(var(--c),.15);color:rgb(var(--c));font:600 12.5px/1.35 'Kanit',sans-serif;letter-spacing:.01em}
-.ratio{margin-left:auto;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);color:#f4f4f7;font:500 12px/1.35 'Kanit','JetBrains Mono',sans-serif}
-.thumb{
-  position:relative;height:176px;padding:8px;display:flex;align-items:center;justify-content:center;
-  border-radius:12px;overflow:hidden;border:1px solid var(--line);
-  background:radial-gradient(circle at 50% 35%,rgba(var(--c),.15),#09090d 80%);
+@media print {
+  .music-hero, #pipeline, #vdo-library, #packages, .brief-toolbar, .brief-note, .brief-submit-bar, .brief-modal { display: none !important; }
+  section.sec { padding-top: 0 !important; }
+  .wrap { max-width: 100%; padding: 0; }
+  .brief-sheet { box-shadow: none !important; border: 1px solid #999 !important; background: #fff !important; padding: 16px !important; }
 }
-.thumb img{
-  max-width:100%;max-height:100%;width:auto;height:auto;
-  object-fit:contain;object-position:center;
-  border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.52);
-  display:block;margin:auto;transition:transform .3s ease;
-}
-.thumb.yt{padding:0;background:#000;cursor:pointer}
-.thumb.yt img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
-.card:hover .thumb img{transform:scale(1.03)}
-.thumb.yt::after{
-  content:"\25B6";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:54px;height:54px;border-radius:50%;background:rgba(239,68,68,.92);color:#fff;
-  display:grid;place-items:center;font-size:20px;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;
-}
-.thumb.yt.playing::after{display:none}
-.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.dur-badge{position:absolute;right:8px;bottom:8px;z-index:2;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.82);font:500 11.5px/1.3 'JetBrains Mono','Kanit',sans-serif;color:#fff}
-.card h3{font:700 20.5px/1.35 'Kanit',sans-serif;letter-spacing:.01em;color:#fff}
-.th{font-size:14px;line-height:1.6;color:#d0d0dc}
-.meta{display:flex;flex-wrap:wrap;gap:6px}
-.meta span{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#e2e2ec;font-size:12.5px;line-height:1.35}
-.meta span.sample{background:rgb(var(--c));color:#0a0a0d;font-weight:600}
-.prompt{
-  position:relative;max-height:220px;overflow:hidden;padding:14px 15px 12px;
-  border:1px solid var(--line);border-radius:12px;background:#0b0b0f;color:#e0e0ea;
-  font:400 13.5px/1.55 'Kanit',sans-serif;transition:max-height .35s ease;
-}
-.prompt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to bottom,transparent,#0b0b0f 90%);pointer-events:none;transition:opacity .25s}
-.prompt.open,.prompt.short{max-height:1500px}
-.prompt.open::after,.prompt.short::after{opacity:0;display:none}
-.ln{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.09);word-break:break-word}
-.ln:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.ln span{font-weight:500;font-size:13px;color:var(--muted)}
-.ln b{font-weight:600;font-size:13.5px;color:rgb(var(--c));white-space:normal;text-align:right;margin-left:auto}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-
-/* [ANTIGRAVITY ZONE: INTERACTIVE MUSIC BRIEF & DEPOSIT CALCULATOR] */
-.order-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start;margin-top:22px}
-.form-card{
-  position:relative;padding:26px 24px;border:1px solid var(--line);border-radius:18px;
-  background:linear-gradient(180deg,#17171d,#111116);overflow:hidden;
-}
-.form-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:rgb(var(--c,var(--accent)))}
-.step-title{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.4;font-weight:600;margin:20px 0 12px}
-.step-title:first-child{margin-top:0}
-.step-num{
-  width:28px;height:28px;border-radius:8px;background:rgba(var(--accent),.18);
-  color:rgb(var(--accent));font:600 12.5px/1 'JetBrains Mono','Kanit',sans-serif;
-  display:inline-grid;place-items:center;border:1px solid rgba(var(--accent),.4);flex-shrink:0;
-}
-.fgroup{margin-bottom:14px}
-.flabel{display:block;font-size:13.5px;line-height:1.4;color:#d5d5e2;margin-bottom:6px;font-weight:500}
-.finput{
-  width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
-  background:#0b0b0f;color:var(--text);font:400 14px/1.45 'Kanit',sans-serif;outline:0;
-}
-.finput:focus{border-color:rgb(var(--accent))}
-.fgrid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fgrid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.dropzone{
-  display:block;padding:18px;text-align:center;border:1.5px dashed rgba(var(--accent),.45);
-  border-radius:14px;background:rgba(var(--accent),.05);cursor:pointer;transition:.2s;
-}
-.dropzone:hover{border-color:rgb(var(--accent));background:rgba(var(--accent),.1)}
-.preview-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
-.pitem{padding:6px;border:1px solid var(--line);border-radius:10px;background:#0b0b0f;font-size:11.5px;color:var(--muted);text-align:center}
-.pitem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:4px}
-.pay-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.pay-opt{
-  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);
-  border-radius:12px;background:#0b0b0f;cursor:pointer;
-}
-.pay-opt input{margin-top:4px;accent-color:rgb(var(--accent))}
-.pp-box{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
-  padding:14px 16px;margin-bottom:14px;border:1px solid rgba(var(--cyan),.4);
-  border-radius:12px;background:rgba(var(--cyan),.08);
-}
-.sum-rows{display:grid;gap:8px;padding:14px 0;margin:12px 0;border-block:1px solid var(--line);font-size:14px}
-.sum-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.sum-row.total{font-size:16px;padding-top:8px;border-top:1px dashed var(--line)}
-.sum-row.paynow{font-size:18px;color:#35d489;font-weight:600}
-.oa-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.oa-head img{width:48px;height:48px;border-radius:50%;border:2px solid rgb(var(--lineg));object-fit:cover;flex-shrink:0}
-
-.empty{margin-top:40px;text-align:center;color:var(--muted)}
-.foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--muted);font-size:13.5px;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:28px;z-index:80;max-width:calc(100% - 32px);padding:12px 22px;border-radius:999px;background:#fff;color:#0a0a0d;font-weight:500;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transform:translate(-50%,20px);transition:.3s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.fab{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 18px;border-radius:999px;background:rgb(var(--lineg));color:#fff;font-weight:600;font-size:14px;box-shadow:0 14px 34px rgba(var(--lineg),.4)}
-
-/* [ANTIGRAVITY ZONE: RESPONSIVE DESKTOP / TABLET / MOBILE] */
-@media (max-width:1024px){
-  .hero-grid,.order-grid{grid-template-columns:1fr}
-  .nav-links{display:none}
-}
-@media (max-width:768px){
-  .wrap{padding:14px 14px 92px}
-  .nav{top:8px;padding:10px 12px;margin-bottom:22px;gap:8px}
-  .brand{width:100%;margin-right:0}
-  .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
-  .tabs a{text-align:center;padding:8px 8px;font-size:12.5px}
-  .nav > .btn.line{width:100%}
-  .hero-box,.form-card{padding:20px 16px;border-radius:16px}
-  h1{font-size:clamp(32px,9vw,48px)}
-  .sub-headline{font-size:clamp(18px,4.8vw,22px)}
-  .lead{font-size:14px}
-  .grid{grid-template-columns:1fr;gap:16px}
-  .card{padding:16px 15px}
-  .card h3{font-size:19.5px}
-}
-@media (max-width:520px){
-  .fgrid-2,.fgrid-3,.pay-toggle{grid-template-columns:1fr}
-  .tabs{grid-template-columns:1fr}
-  .hero-ctas .btn{width:100%}
-  .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
-  .seg button{width:100%;text-align:center;padding:8px 8px;font-size:12.5px}
-  #copyAll{margin-left:0;width:100%}
-  .actions{flex-direction:column}
-  .actions .btn{width:100%}
-  .line-qr-wrap{flex-direction:column;text-align:center}
-  .foot{flex-direction:column;text-align:center}
-  .foot > div{width:100%;justify-content:center}
-  .fab{right:14px;bottom:14px;padding:10px 15px;font-size:13px}
-}
-@media (prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- ================= TOP STICKY NAVIGATION ================= -->
-  <nav class="nav" aria-label="เมนูหลัก">
-    <a class="brand" href="#top">
-      <img id="brandLogo" src="" alt="MIX IMAGE ART&amp;AUDIO">
-      <span>
-        <b>MIX IMAGE ART&amp;AUDIO</b>
-        <small>ร้านสร้างภาพ • สตูดิโอรับทำเพลงและดนตรีประกอบเชิงพาณิชย์ 100%</small>
-      </span>
+<!-- TOP TOOLBAR -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="กลับหน้าล็อบบี้">
+      <img class="brand-logo" src="https://s.imgz.io/2026/12/19/miximage-logo-nattanont6f3e8774f2979151.png" alt="MIX IMAGE NATTANONT">
+      <span class="brand-sub">MUSIC · VDO<br>BRIEF STUDIO</span>
     </a>
-    <div class="tabs" role="navigation" aria-label="สลับหน้าบริการ">
-      <a href="miximage-art-street.html">🖼️ หน้าที่ 1: งานภาพ &amp; กรอบรูปมงคล</a>
-      <a href="miximage-audio-street.html" aria-current="page">🎵 หน้าที่ 2: บริการรับทำเพลง AI</a>
+
+    <nav class="page-switch" aria-label="สลับหน้าหลัก">
+      <a href="index.html">⌂ ล็อบบี้</a>
+      <a href="image.html">▣ ภาพ &amp; กราฟิค</a>
+      <a href="music.html" aria-current="page">♪ เพลง &amp; VDO</a>
+    </nav>
+
+    <div class="topbar-cta">
+      <a class="btn line sm" href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener">LINE @919zkplo</a>
     </div>
-    <div class="nav-links">
-      <a href="#audio-showcase">ฟังเพลงตัวอย่าง</a>
-      <a href="#catalog">การ์ดเพลง &amp; บริการ</a>
-      <a href="#music-order">บรีฟเพลง/แจ้งมัดจำ</a>
-    </div>
-    <a class="btn line" href="#music-order" style="padding:8px 14px;font-size:13px">💬 สั่งทำเพลง / เชื่อม LINE</a>
-  </nav>
+  </div>
+</header>
 
-  <!-- ================= HERO SECTION (2 COLUMNS) ================= -->
-  <header class="hero-grid" id="top">
-    <!-- Left Hero Card -->
-    <div class="hero-box" style="--c:178,128,255">
-      <div>
-        <div class="kicker">● หน้าที่ 2: สตูดิโอเพลงและเสียง · ลิขสิทธิ์เชิงพาณิชย์ 100% · ไม่มีรายเดือน</div>
-        <div class="shop-chip">
-          <img id="heroLogo" src="" alt="MIX IMAGE Logo">
-          <div>
-            <b>ร้านสร้างภาพ (MIX IMAGE ART&amp;AUDIO)</b>
-            <small>สตูดิโอภาพถ่าย งานพิมพ์ และเสียงเชิงพาณิชย์ อ.บรบือ จ.มหาสารคาม</small>
+<main>
+  <!-- HERO SHOWREEL PLAYER -->
+  <section class="music-hero">
+    <div class="wrap">
+      <div class="music-hero-grid">
+        <div class="plate rivets mhero-left">
+          <span class="kicker"><span class="dot"></span>PAGE 03 · MUSIC &amp; VDO STUDIO</span>
+          <h1>ผลิตเพลง AI &amp; งาน VDO<br>เชิงพาณิชย์ครบวงจร</h1>
+          <p class="lead">ผลงานจริงจากช่อง YouTube <strong>@mixnattanont</strong> แยกครบ 4 หมวดวิดีโอ — คลิปสั้น, โปรโมทสินค้า, ตัวอย่าง MV และ MV เต็มเพลง พร้อมใบรับงานผลิตเพลงให้กรอก เซฟเป็นรูป/PDF และส่ง LINE ได้ในหน้าเดียว</p>
+          <div class="hero-cats" id="heroJump">
+            <button type="button" class="hcat" data-jump="short"><span class="hi">▸</span>คลิปสั้น (Shorts)</button>
+            <button type="button" class="hcat" data-jump="promo"><span class="hi">★</span>โปรโมทสินค้า / แบรนด์</button>
+            <button type="button" class="hcat" data-jump="teaser"><span class="hi">◈</span>ตัวอย่าง MV / Teaser</button>
+            <button type="button" class="hcat" data-jump="fullmv"><span class="hi">♪</span>MV เต็มเพลง &amp; อัลบั้ม</button>
           </div>
-        </div>
-        <h1>Mix Image <span>Art&amp;Audio</span></h1>
-        <p class="sub-headline">รับทำเพลงและดนตรีประกอบ <em>สร้างเอกลักษณ์เสียงให้แบรนด์และคนพิเศษ</em></p>
-        <p class="lead">บริการแต่งเนื้อร้อง ออกแบบโครงสร้างดนตรีด้วยเทคโนโลยี Generative AI ระดับสตูดิโอ (Suno v6 Pro Architecture) พร้อมปรับแต่งคุณภาพเสียง AI Audio Mastering 24-bit / 44.1kHz ส่งมอบสิทธิ์ใช้งานเชิงพาณิชย์ 100% สำหรับโฆษณา ร้านค้า ครีเอเตอร์ และเพลงของขวัญโอกาสพิเศษ</p>
-        <div class="pills">
-          <span class="pill"><b>TH/EN</b> แต่งเนื้อร้องเฉพาะคุณ</span>
-          <span class="pill"><b>100%</b> ลิขสิทธิ์เชิงพาณิชย์ ไม่ติดเคลม</span>
-          <span class="pill"><b>24-bit</b> Mastering WAV + MP3</span>
-          <span class="pill"><b>−14 LUFS</b> มาตรฐานสตรีมมิ่งสากล</span>
-        </div>
-      </div>
-      <div class="hero-ctas">
-        <a href="#music-order" class="btn line">🎙️ ส่งบรีฟเพลง &amp; ยืนยันมัดจำผ่าน LINE</a>
-        <a href="#catalog" class="btn">ดูราคาบริการรับทำเพลง</a>
-        <a href="miximage-art-street.html" class="btn">← กลับไปหน้าที่ 1: งานภาพ &amp; กรอบรูปมงคล</a>
-      </div>
-    </div>
-
-    <!-- Right Hero Card: Interactive YouTube Showcase Player & 6-Track Playlist -->
-    <div class="hero-box" id="audio-showcase" style="--c:255,74,116">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <div class="kicker" style="margin-bottom:4px;color:rgb(var(--pink))">🎬 ผลงานจริงจากช่อง YouTube: @MIXNATTANONT</div>
-            <h2 id="nowPlayingTitle" style="font-size:17px;font-weight:600">1. สุขใจที่บรบือ (Borabue Funky Groove)</h2>
-          </div>
-          <a href="https://www.youtube.com/@MIXNATTANONT" target="_blank" rel="noopener" class="tag" style="--c:255,74,116">▶ @MIXNATTANONT</a>
-        </div>
-
-        <div class="player-frame">
-          <iframe
-            id="ytShowcaseIframe"
-            src="https://www.youtube.com/embed/SbZHmyVXPrs?rel=0&modestbranding=1"
-            title="สุขใจที่บรบือ (Borabue Funky Groove) | MIX NATTANON AI Music"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
-
-        <div class="player-meta">
-          <span id="nowPlayingMeta">แนวเพลง: Funky Groove / Commercial Pop สดใส</span>
-          <a id="ytWatchLink" href="https://www.youtube.com/watch?v=SbZHmyVXPrs" target="_blank" rel="noopener" class="btn" style="padding:5px 12px;font-size:12px">↗ เปิดบน YouTube</a>
-        </div>
-
-        <div class="playlist" id="playlistBox"></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ================= MARQUEE ================= -->
-  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
-
-  <!-- ================= STREET EDITORIAL TOOLBAR & ALL 14 CARDS ================= -->
-  <section class="sec" id="catalog" style="margin-top:0">
-    <div class="sec-head">
-      <div>
-        <div class="kicker">All Music Cards · 6 YouTube Showcases · 4 Packages · 4 Studio Standards</div>
-        <h2>Music <span>&amp; Audio</span> Cards</h2>
-      </div>
-      <p>รวมการ์ดทั้งหมดจากหน้าสตูดิโอเสียง (ตัวอย่างผลงานเพลงลิขสิทธิ์แท้ 6 หัวข้อ กดฟังได้ทันที • บริการรับทำเพลงรายชิ้น 4 แพ็กเกจ • มาตรฐานควบคุมคุณภาพเสียง 4 จุดเด่น)</p>
-    </div>
-
-    <div class="bar" aria-label="ตัวเลือกการกรองการ์ดเพลง">
-      <div class="row">
-        <span class="lbl">เป้าหมายเพลง</span>
-        <div class="seg" id="modes">
-          <button type="button" data-mode="brand" aria-pressed="true">เพลงโฆษณา / แบรนด์</button>
-          <button type="button" data-mode="gift" aria-pressed="false">เพลงของขวัญวันสำคัญ</button>
-          <button type="button" data-mode="cafe" aria-pressed="false">เพลงเปิดในร้าน / คาเฟ่</button>
-          <button type="button" data-mode="creator" aria-pressed="false">เพลงช่องครีเอเตอร์</button>
-        </div>
-      </div>
-      <p class="note" id="modeNote"></p>
-      <div class="row" id="filters"></div>
-      <div class="row">
-        <input id="q" type="search" placeholder="ค้นหาการ์ด เช่น jingle, ลูกทุ่ง, แคน, คาเฟ่, ของขวัญ, mastering, LUFS" aria-label="ค้นหาการ์ดเพลง">
-        <span class="count" id="count"></span>
-        <button class="btn" id="copyAll" type="button">คัดลอกรายการที่แสดง</button>
-      </div>
-    </div>
-
-    <details class="tips">
-      <summary>เคล็ดลับการบรีฟเพลงให้ได้ซาวด์และเนื้อร้องโดนใจ</summary>
-      <ol>
-        <li>ระบุชื่อแบรนด์ ชื่อร้าน จุดขาย สโลแกน หรือคำติดหูที่อยากให้อยู่ในท่อนฮุก (Chorus)</li>
-        <li>กดฟังการ์ดผลงานจริง #01–#06 ด้านล่าง แล้วกดปุ่มเลือกสไตล์ที่ชอบเข้าสู่ฟอร์มบรีฟได้ทันที</li>
-        <li>เลือกเสียงร้องที่ต้องการ (เสียงหญิง / เสียงชาย / ร้องคู่ ชาย–หญิง / บรรเลงล้วน)</li>
-        <li>เพลงของขวัญ: เล่าเรื่องราวความประทับใจ ชื่อผู้รับ และแนบรูปภาพสำหรับทำ Lyric MV</li>
-      </ol>
-    </details>
-
-    <main class="grid" id="grid"></main>
-    <p class="empty" id="empty" hidden>ไม่พบการ์ดที่ตรงกับคำค้นหา ลองเปลี่ยนคำหรือเลือกหมวด "ทั้งหมด"</p>
-
-    <div style="margin-top:24px;text-align:center">
-      <a href="https://www.youtube.com/@MIXNATTANONT" target="_blank" rel="noopener" class="btn primary" style="flex:initial;padding:12px 24px">
-        📺 รับฟังผลงานเพลงทั้งหมดกว่า 60+ เพลงบนช่อง YouTube: @MIXNATTANONT ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- ================= INTERACTIVE MUSIC BRIEF & DEPOSIT CALCULATOR ================= -->
-  <section class="sec" id="music-order">
-    <div class="sec-head">
-      <div>
-        <div class="kicker">Music Brief Studio · Reference Upload · LINE OA @919zkplo</div>
-        <h2>ฟอร์มบรีฟสั่งทำเพลง <span>แนบเรฟอ้างอิง</span> &amp; ยืนยันมัดจำ</h2>
-      </div>
-      <p>ระบุแนวเพลง เรื่องราวที่ต้องการ แนบภาพ/ไฟล์อ้างอิง และยืนยันการโอนมัดจำ 50% หรือชำระเต็มจำนวนเพื่อส่งเข้า LINE OA: @919zkplo</p>
-    </div>
-
-    <div class="order-grid">
-      <!-- Left: 4-Step Music Brief Form -->
-      <div class="form-card" style="--c:178,128,255">
-        <form id="musicOrderForm">
-          <div class="step-title"><span class="step-num">01</span> เลือกประเภทงานเพลงและสไตล์ดนตรี</div>
-          <div class="fgroup">
-            <label class="flabel" for="musicServiceSelect">รายการบริการเพลงที่ต้องการสั่งทำ</label>
-            <select id="musicServiceSelect" class="finput">
-              <option value="590" data-name="เพลงโฆษณาสั้น / Jingle แบรนด์ (30-60 วินาที)">เพลงโฆษณาสั้น / Jingle แบรนด์ (30–60 วินาที) — 590 บาท</option>
-              <option value="990" data-name="เพลงเต็มเชิงพาณิชย์ 100% (แต่งเนื้อร้องใหม่ + WAV 24-bit)" selected>เพลงเต็มเชิงพาณิชย์ 100% (แต่งเนื้อร้องใหม่ + WAV 24-bit) — 990 บาท</option>
-              <option value="1490" data-name="เพลงของขวัญโอกาสพิเศษ + คลิปวิดีโอเนื้อเพลง (Lyric MV)">เพลงของขวัญโอกาสพิเศษ + คลิปวิดีโอเนื้อเพลง (Lyric MV) — 1,490 บาท</option>
-              <option value="350" data-name="บริการ AI Audio Mastering 24-bit & แยก Stem เสียงร้อง/ดนตรี">บริการ AI Audio Mastering 24-bit &amp; แยก Stem — 350 บาท</option>
-            </select>
-          </div>
-
-          <div class="fgrid-2">
-            <div class="fgroup">
-              <label class="flabel" for="musicGenre">แนวเพลง (Genre)</label>
-              <select id="musicGenre" class="finput">
-                <option value="Pop / T-Pop สดใสติดหู">Pop / T-Pop สดใสติดหู</option>
-                <option value="ลูกทุ่งอินดี้ / หมอลำโมเดิร์น">ลูกทุ่งอินดี้ / หมอลำโมเดิร์น</option>
-                <option value="Acoustic ซึ้งอบอุ่น / คาเฟ่">Acoustic ซึ้งอบอุ่น / คาเฟ่</option>
-                <option value="Ballad R&B โรแมนติก">Ballad R&amp;B โรแมนติก</option>
-                <option value="ไทยฟิวชัน × Trap Beat ไวรัล">ไทยฟิวชัน × Trap Beat ไวรัล</option>
-                <option value="Hip-Hop / Rap โฆษณา">Hip-Hop / Rap โฆษณา</option>
-              </select>
-            </div>
-            <div class="fgroup">
-              <label class="flabel" for="vocalType">ลักษณะเสียงร้อง</label>
-              <select id="vocalType" class="finput">
-                <option value="เสียงร้องหญิง (นุ่มใส/มีพลัง)">เสียงร้องหญิง (นุ่มใส/มีพลัง)</option>
-                <option value="เสียงร้องชาย (อบอุ่น/เท่)">เสียงร้องชาย (อบอุ่น/เท่)</option>
-                <option value="ร้องคู่ ชาย-หญิง (Duet)">ร้องคู่ ชาย–หญิง (Duet)</option>
-                <option value="ดนตรีบรรเลงล้วน (Instrumental)">ดนตรีบรรเลงล้วน (Instrumental)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="fgroup">
-            <label class="flabel" for="songStory">คำสำคัญ / ชื่อแบรนด์ / เรื่องราวที่ต้องการใส่ในเนื้อเพลง *</label>
-            <textarea id="songStory" class="finput" rows="3" placeholder="ระบุชื่อร้าน จุดขาย สโลแกน หรือชื่อคนสำคัญและเรื่องราวความประทับใจที่อยากให้อยู่ในเพลง..." required></textarea>
-          </div>
-
-          <div class="step-title"><span class="step-num">02</span> แนบภาพอ้างอิง / โลโก้ / ลิงก์เพลงตัวอย่าง (References)</div>
-          <div class="fgroup">
-            <label class="flabel" for="refLink">ลิงก์เพลงอ้างอิง YouTube / TikTok / Spotify (ถ้ามี)</label>
-            <input type="text" id="refLink" class="finput" placeholder="วางลิงก์เพลงที่ชอบมู้ดหรือจังหวะใกล้เคียง...">
-          </div>
-
-          <label class="dropzone" for="musicRefInput">
-            <div style="font-size:26px">🖼️</div>
-            <div style="font-weight:600;color:#fff">คลิกเพื่อแนบภาพอ้างอิง / ภาพสินค้า / ภาพความทรงจำสำหรับทำปกหรือ MV</div>
-            <div style="font-size:12px;color:var(--muted)">รองรับไฟล์รูปภาพและไฟล์เสียงตัวอย่าง</div>
-            <input type="file" id="musicRefInput" accept="image/*,audio/*" multiple hidden>
-          </label>
-          <div id="musicRefGrid" class="preview-list"></div>
-
-          <div class="step-title"><span class="step-num">03</span> ยืนยันการมัดจำ (50%) หรือ ชำระเงินเต็มจำนวน</div>
-          <div class="pay-toggle">
-            <label class="pay-opt">
-              <input type="radio" name="musicPayOption" value="deposit50" checked>
-              <div><b style="display:block;font-size:14px">มัดจำเริ่มแต่งเพลง 50%</b><span style="font-size:12px;color:var(--muted)">ชำระส่วนที่เหลือเมื่อฟังเดโมผ่าน</span></div>
-            </label>
-            <label class="pay-opt">
-              <input type="radio" name="musicPayOption" value="full100">
-              <div><b style="display:block;font-size:14px">ชำระเต็มจำนวน 100%</b><span style="font-size:12px;color:var(--muted)">ลัดคิวผลิตและส่งมอบไฟล์ Master</span></div>
-            </label>
-          </div>
-
-          <div class="pp-box">
-            <div>
-              <div style="font-size:11.5px;color:rgb(var(--cyan));font-weight:600">บัญชีรับโอนมัดจำ / พร้อมเพย์</div>
-              <div style="font-size:15px;font-weight:600">PromptPay: 081-592-1229 (ณัฐนนท์ วงศ์กาไสย • MIX IMAGE ART&amp;AUDIO)</div>
-            </div>
-            <button type="button" class="btn" id="copyPpBtn" style="padding:7px 12px;font-size:12.5px">📋 คัดลอกพร้อมเพย์</button>
-          </div>
-
-          <div class="fgrid-3">
-            <div class="fgroup">
-              <label class="flabel" for="musicPaidAmount">ยอดที่โอน (บาท)</label>
-              <input type="number" id="musicPaidAmount" class="finput" required>
-            </div>
-            <div class="fgroup">
-              <label class="flabel" for="musicPaidTime">เวลาโอน</label>
-              <input type="text" id="musicPaidTime" class="finput" placeholder="เช่น 15:20 น.">
-            </div>
-            <div class="fgroup">
-              <label class="flabel" for="musicSlip4">เลขท้ายสลิป 4 หลัก</label>
-              <input type="text" id="musicSlip4" class="finput" placeholder="เช่น 3910">
-            </div>
-          </div>
-
-          <div class="fgroup">
-            <label class="dropzone" for="musicSlipInput" style="padding:12px;border-color:rgba(var(--lineg),.45);background:rgba(var(--lineg),.05)">
-              <span style="font-weight:600;color:#35d489">🧾 คลิกแนบภาพสลิปโอนเงินมัดจำ/ค่าทำเพลง</span>
-              <input type="file" id="musicSlipInput" accept="image/*" hidden>
-            </label>
-            <div id="musicSlipStatus" style="margin-top:6px;font-size:12.5px;color:#35d489"></div>
-          </div>
-
-          <div class="step-title"><span class="step-num">04</span> ข้อมูลผู้สั่งทำเพลง</div>
-          <div class="fgrid-2">
-            <div class="fgroup">
-              <label class="flabel" for="musicCustName">ชื่อผู้สั่งทำเพลง / ชื่อแบรนด์</label>
-              <input type="text" id="musicCustName" class="finput" placeholder="เช่น คุณมิก / บริษัท บรบือการค้า" required>
-            </div>
-            <div class="fgroup">
-              <label class="flabel" for="musicCustPhone">เบอร์โทรศัพท์ / LINE ID</label>
-              <input type="text" id="musicCustPhone" class="finput" placeholder="08x-xxx-xxxx หรือ LINE ID" required>
-            </div>
-          </div>
-
-          <button type="submit" class="btn line" style="width:100%;padding:14px;font-size:15.5px">
-            ✅ ยืนยันมัดจำ &amp; ส่งบรีฟเพลงเข้า LINE OA (@919zkplo)
-          </button>
-        </form>
-      </div>
-
-      <!-- Right: Live Summary + Direct LINE OA Card -->
-      <div style="display:grid;gap:20px;position:sticky;top:88px">
-        <div class="form-card" style="--c:6,199,85">
-          <div class="kicker" style="color:#35d489;margin-bottom:4px">Live Brief &amp; Deposit Estimate</div>
-          <h3 style="font:600 22px/1.3 'Kanit',sans-serif;color:#fff">สรุปบรีฟงานเพลง &amp; ยอดมัดจำ</h3>
-          <div class="sum-rows">
-            <div class="sum-row"><span style="color:var(--muted)">แพ็กเกจงานเพลง:</span><strong id="sumMusicName" style="text-align:right">เพลงเต็มเชิงพาณิชย์ 100%</strong></div>
-            <div class="sum-row total"><span>ค่าบริการรวม:</span><strong id="sumMusicTotal">990 บาท</strong></div>
-            <div class="sum-row paynow"><span id="sumMusicPayLabel">ยอดโอนมัดจำเริ่มงาน (50%):</span><strong id="sumMusicPayNow">495 บาท</strong></div>
-          </div>
-          <div class="fgroup">
-            <label class="flabel" for="generatedMusicText">ข้อความบรีฟเพลงสำหรับส่งแชท LINE OA:</label>
-            <textarea id="generatedMusicText" class="finput" rows="7" readonly style="font:400 13px/1.6 'Kanit','JetBrains Mono',sans-serif"></textarea>
-          </div>
-          <div style="display:grid;gap:8px">
-            <button type="button" class="btn line" id="sendMusicLineBtn">💬 คัดลอกบรีฟเพลง &amp; เปิดแชท LINE OA (@919zkplo)</button>
-            <a href="miximage-art-street.html" class="btn">🖼️ สลับไปหน้าที่ 1: สั่งทำรูปติดบัตร / กรอบรูปมงคล</a>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
+            <a class="btn dark" href="#music-brief">✎ กรอกบรีฟผลิตเพลงเลย</a>
+            <a class="btn" href="https://www.youtube.com/@mixnattanont" target="_blank" rel="noopener">YouTube @mixnattanont ↗</a>
           </div>
         </div>
 
-        <div class="form-card" style="--c:84,170,255">
-          <div class="oa-head">
-            <img id="oaAvatar" src="" alt="LINE Official Avatar">
-            <div>
-              <h3 style="font-size:17px;font-weight:600">Mix Image Art&amp;Audio</h3>
-              <span style="font-size:12px;color:#35d489;font-weight:600">LINE Official Account: @919zkplo</span>
+        <div class="plate mhero-player">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div style="min-width:0">
+              <span class="kicker">NOW PLAYING · SHOWREEL</span>
+              <div id="nowTitle" style="font-size:15px;font-weight:600;margin-top:4px" class="engrave">Midnight Monsoon — Official 4K MV</div>
+            </div>
+            <a id="nowLink" class="btn sm" href="https://www.youtube.com/watch?v=_uyw7pLlixg" target="_blank" rel="noopener">เปิด YouTube ↗</a>
+          </div>
+          <div class="player-screen">
+            <div class="yt-lite" id="heroYtBox" data-yt="_uyw7pLlixg" data-title="Midnight Monsoon — Official 4K MV">
+              <img src="https://i.ytimg.com/vi/_uyw7pLlixg/hqdefault.jpg" alt="Midnight Monsoon Official 4K MV">
+              <span class="yt-play">▶</span>
+              <span class="yt-dur">3:03</span>
             </div>
           </div>
-          <p style="font-size:13.5px;color:#cfcfda;margin-bottom:10px">
-            <b>ร้านสร้างภาพ (MIX IMAGE ART&amp;AUDIO)</b><br>
-            477 หมู่ 1 ถนนแจ้งสนิท เทศบาลตำบลบรบือ อ.บรบือ จ.มหาสารคาม 44130<br>
-            <span style="color:rgb(var(--accent))">(ข้างธนาคารกสิกรไทย สาขาบรบือ)</span>
-          </p>
-          <div style="font-size:13px;color:var(--muted);display:grid;gap:4px;margin-bottom:14px">
-            <div>🟢 <b style="color:#fff">LINE OA ID:</b> <code style="color:#35d489">@919zkplo</code></div>
-            <div>📞 <b style="color:#fff">โทรศัพท์:</b> 081-592-1229 / 081-591-2129</div>
-            <div>✉️ <b style="color:#fff">อีเมล:</b> kmz.miximage@gmail.com</div>
-            <div>🕒 <b style="color:#fff">เวลาบริการออนไลน์:</b> 10:00 – 22:00 น. ทุกวัน</div>
-          </div>
-          
-          <!-- Official LINE OA QR Code -->
-          <div class="line-qr-wrap" style="display:flex;align-items:center;gap:14px;background:#0d0d12;padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin:14px 0">
-            <a href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener" style="flex-shrink:0" title="คลิกเพื่อแอด LINE OA: @919zkplo">
-              <img src="https://qr-official.line.me/gs/M_919zkplo_BW.png?oat_content=qr" onerror="this.onerror=null;this.src='assets/line-qr.png'" alt="LINE Official Account @919zkplo" style="width:108px;height:108px;border-radius:10px;background:#fff;padding:6px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.6);object-fit:contain">
-            </a>
-            <div>
-              <div style="font-size:11px;color:#35d489;font-weight:700;letter-spacing:.06em;text-transform:uppercase">สแกนเพิ่มเพื่อน LINE OA</div>
-              <div style="font-size:16px;font-weight:700;color:#fff;margin:2px 0">ID: <code style="color:#35d489">@919zkplo</code></div>
-              <div style="font-size:12px;color:var(--muted);line-height:1.4">สแกนผ่านกล้องมือถือ เพื่อส่งภาพหรือปรึกษากับทางร้านได้ทันที</div>
-            </div>
-          </div>
-
-          <!-- Official Google Maps Store Location -->
-          <div class="store-map-card" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <span style="font-size:12.5px;font-weight:600;color:rgb(var(--gold))">📍 แผนที่หน้าร้าน (Google Maps)</span>
-              <a href="https://share.google/Uw6oxw9le0qcjiy1S" target="_blank" rel="noopener" style="font-size:12px;color:rgb(var(--cyan));text-decoration:underline">เปิดแอป Maps ↗</a>
-            </div>
-            <div style="width:100%;height:190px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 4px 16px rgba(0,0,0,.4)">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.463108576925!2d103.11919167575981!3d16.041440440179915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311873567a638709%3A0x681990a47c6a6c39!2zTUlYIEltYWdlIEFydCAmIEF1ZGlvICjguKrguKPguYnguLLguIfguKDguLLguJ4p!5e0!3m2!1sth!2sth!4v1793299689087!5m2!1sth!2sth" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="แผนที่ร้าน MIX Image Art & Audio (สร้างภาพ)"></iframe>
-            </div>
-          </div>
-
-<a href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener" class="btn line" style="width:100%">
-            แอด LINE OA: @919zkplo เพื่อคุยกับโปรดิวเซอร์
-          </a>
+          <div class="well playlist" id="heroPlaylist"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="foot">
-    <div>
-      <b style="color:#fff">MIX IMAGE ART&amp;AUDIO (ร้านสร้างภาพ อ.บรบือ จ.มหาสารคาม)</b><br>
-      477 หมู่ 1 ถนนแจ้งสนิท ต.บรบือ อ.บรบือ จ.มหาสารคาม 44130 • LINE OA: @919zkplo • โทร 081-592-1229
+  <!-- AI PRODUCTION PIPELINE SHOWCASE (2 NEW IMGZ.IO INFOGRAPHICS) -->
+  <section class="sec" id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker"><span class="dot"></span>ZERODAY PIPELINE · HOSTED ON IMGZ.IO</span>
+          <h2>ขั้นตอนผลิตเพลง &amp; มาสเตอร์ริ่งมาตรฐานสตรีมมิ่ง</h2>
+        </div>
+        <p>คลิกรูปเพื่อขยายอ่านรายละเอียดชัดเจน · ส่งออกครบ MP3 320kbps, WAV 16/24/32-bit 48kHz</p>
+      </div>
+      <div class="showcase-grid cols-2">
+        <article class="mcard">
+          <div class="mcard-media" data-zoom-group="audio-pipe" data-zoom-src="https://s.imgz.io/2026/12/19/audio-ai-pipeline-1cf1cc5815be90b8c.jpg" data-zoom-cap="บริการผลิตเพลง AI เชิงพาณิชย์ครบวงจร (ภาพที่ 1/2)">
+            <img loading="lazy" src="https://s.imgz.io/2026/12/19/audio-ai-pipeline-1cf1cc5815be90b8c.jpg" alt="บริการผลิตเพลง AI เชิงพาณิชย์ครบวงจร">
+          </div>
+          <div class="mcard-body">
+            <span class="mcard-tag">STEP 01 · ภาพที่ 1 / 2</span>
+            <h3>แต่งเนื้อร้อง โครงสร้าง 8 ท่อน &amp; Visualizer 60 FPS</h3>
+            <p>AI Songwriting Studio + Suno v6 + Audio Visualizer พร้อมลง TikTok / Reels / YouTube</p>
+          </div>
+        </article>
+
+        <article class="mcard">
+          <div class="mcard-media" data-zoom-group="audio-pipe" data-zoom-src="https://s.imgz.io/2026/12/19/audio-zeroday-mastering-21e21eac19ef5e6e5.jpg" data-zoom-cap="มาสเตอร์ริ่งมาตรฐานสตรีมมิ่ง & ส่งออกครบระบบ (ภาพที่ 2/2)">
+            <img loading="lazy" src="https://s.imgz.io/2026/12/19/audio-zeroday-mastering-21e21eac19ef5e6e5.jpg" alt="ZERODAY-M Perceptual Mastering">
+          </div>
+          <div class="mcard-body">
+            <span class="mcard-tag">STEP 02 · ภาพที่ 2 / 2</span>
+            <h3>ZERODAY-M Mastering &amp; ตรวจ QA 10 จุด</h3>
+            <p>Spotify / YouTube −14 LUFS · TikTok −13 LUFS · AI Artifact Repair + True-Peak Lock</p>
+          </div>
+        </article>
+      </div>
     </div>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a href="#top" class="btn" style="padding:8px 14px;font-size:13px">↑ กลับขึ้นด้านบน</a>
-      <a href="miximage-art-street.html" class="btn primary" style="padding:8px 14px;font-size:13px;flex:initial">← กลับไปหน้าที่ 1: งานภาพ &amp; กรอบรูปมงคล</a>
+  </section>
+
+  <!-- 4-CATEGORY VDO & MUSIC LIBRARY -->
+  <section class="sec" id="vdo-library">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker"><span class="dot"></span>VDO &amp; MUSIC LIBRARY · 04 CATEGORIES</span>
+          <h2>คลังผลงานเพลง &amp; VDO (แยก 4 หมวดชัดเจน)</h2>
+        </div>
+        <p>กดที่ภาพปกเพื่อเล่นวิดีโอทันที (Lite Embed โหลดไว ไม่หน่วงมือถือ)</p>
+      </div>
+
+      <div class="filter-rail" id="vdoFilters">
+        <button type="button" class="pill on" data-vcat="all">ทั้งหมด <span class="cnt" id="cnt-all"></span></button>
+        <button type="button" class="pill" data-vcat="short">คลิปสั้น <span class="cnt" id="cnt-short"></span></button>
+        <button type="button" class="pill" data-vcat="promo">โปรโมทสินค้า / แบรนด์ <span class="cnt" id="cnt-promo"></span></button>
+        <button type="button" class="pill" data-vcat="teaser">ตัวอย่าง MV <span class="cnt" id="cnt-teaser"></span></button>
+        <button type="button" class="pill" data-vcat="fullmv">MV เต็มเพลง <span class="cnt" id="cnt-fullmv"></span></button>
+      </div>
+
+      <div class="vdo-grid" id="vdoGrid"></div>
     </div>
-  </footer>
+  </section>
+
+  <!-- SERVICE PACKAGES -->
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker"><span class="dot"></span>PRODUCTION PACKAGES</span>
+          <h2>แพ็กเกจรับทำเพลง &amp; วิดีโอ</h2>
+        </div>
+        <p>กด “ใส่ลงบรีฟ” เพื่อเติมราคาและรายการส่งมอบเข้าใบรับงานผลิตเพลงด้านล่างอัตโนมัติ</p>
+      </div>
+
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <span class="metal-num" style="align-self:flex-start">PKG 01</span>
+          <h3>Jingle / โปรโมทสินค้าสั้น</h3>
+          <div class="pkg-price">590 ฿</div>
+          <ul>
+            <li>ความยาว 30–60 วินาที</li>
+            <li>ใส่ชื่อร้าน จุดขาย สโลแกน</li>
+            <li>เหมาะกับ TikTok / Reels / หน้าร้าน</li>
+            <li>ไฟล์ WAV 24-bit + MP3</li>
+          </ul>
+          <button type="button" class="btn dark sm js-pkg" data-price="590" data-duration="30–60 วินาที (Jingle / Short Clip)" data-usage="เพลงแบรนด์ / โฆษณา">ใส่ลงบรีฟ →</button>
+        </div>
+
+        <div class="pkg-card">
+          <span class="metal-num" style="align-self:flex-start">PKG 02 · ยอดนิยม</span>
+          <h3>เพลงเต็มเชิงพาณิชย์ 100%</h3>
+          <div class="pkg-price">990 ฿</div>
+          <ul>
+            <li>ความยาว 2:30–4:00 นาที</li>
+            <li>แต่งเนื้อร้องใหม่ครบ 8 ท่อน</li>
+            <li>Mastering −14 LUFS สตรีมมิ่ง</li>
+            <li>WAV 24-bit + MP3 + สิทธิ์ขาด</li>
+          </ul>
+          <button type="button" class="btn dark sm js-pkg" data-price="990" data-duration="3–4 นาที (Full Song)" data-usage="เพลงศิลปิน / เผยแพร่สตรีมมิ่ง">ใส่ลงบรีฟ →</button>
+        </div>
+
+        <div class="pkg-card">
+          <span class="metal-num" style="align-self:flex-start">PKG 03</span>
+          <h3>เพลงของขวัญ + Lyric MV</h3>
+          <div class="pkg-price">1,490 ฿</div>
+          <ul>
+            <li>แต่งจากเรื่องราวจริงของคุณ</li>
+            <li>งานแต่ง วันเกิด ครบรอบ เกษียณ</li>
+            <li>คลิป Lyric Video Full HD</li>
+            <li>MP4 + WAV + MP3 ครบชุด</li>
+          </ul>
+          <button type="button" class="btn dark sm js-pkg" data-price="1490" data-duration="3–4 นาที (Full Song)" data-usage="เพลงมอบให้คนพิเศษ / โอกาสสำคัญ" data-video="1">ใส่ลงบรีฟ →</button>
+        </div>
+
+        <div class="pkg-card">
+          <span class="metal-num" style="align-self:flex-start">PKG 04</span>
+          <h3>AI Mastering &amp; แยก Stem</h3>
+          <div class="pkg-price">350 ฿</div>
+          <ul>
+            <li>ZERODAY-M −14 / −13 LUFS</li>
+            <li>ซ่อมเสียง AI + True-Peak Lock</li>
+            <li>ตรวจ QA 10 จุดก่อนส่งออก</li>
+            <li>แยกเสียงร้อง / Backing Track</li>
+          </ul>
+          <button type="button" class="btn dark sm js-pkg" data-price="350" data-duration="3–4 นาที (Full Song)" data-usage="เพลงประจำร้าน / องค์กร">ใส่ลงบรีฟ →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATED MUSIC PRODUCTION BRIEF (brief.miximage.shop) -->
+  <section class="sec" id="music-brief">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker"><span class="dot"></span>BRIEF.MIXIMAGE.SHOP · INTEGRATED FORM</span>
+          <h2>ใบรับงานผลิตเพลงออนไลน์ (กรอก → เซฟ → ส่ง LINE)</h2>
+        </div>
+        <p>ครบทุกช่องจาก brief.miximage.shop กรอกในหน้าเว็บนี้ได้เลย แล้วเซฟเป็น JPG / PDF หรือส่งข้อความเข้า LINE @919zkplo</p>
+      </div>
+
+      <div class="plate brief-toolbar no-print">
+        <div class="brief-actions">
+          <button type="button" class="btn sm" id="btnBriefReset">ล้างฟอร์ม</button>
+          <button type="button" class="btn sm" id="btnBriefSummary">ดูสรุปข้อความ</button>
+          <button type="button" class="btn dark sm" id="btnBriefSave">💾 บันทึกใบงาน</button>
+          <button type="button" class="btn sm" id="btnBriefJpg">🖼️ เซฟ JPG</button>
+          <button type="button" class="btn sm" id="btnBriefPdf">📄 PDF / พิมพ์</button>
+        </div>
+        <div class="brief-actions">
+          <a class="btn sm" href="https://brief.miximage.shop/" target="_blank" rel="noopener">เปิด brief.miximage.shop ↗</a>
+          <a class="btn line sm" id="btnBriefLineTop" href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener">💬 ส่ง LINE @919zkplo</a>
+        </div>
+      </div>
+
+      <div class="well brief-note no-print">
+        <span>ℹ</span>
+        <span>ฟอร์มนี้ฝังระบบจาก <strong>brief.miximage.shop</strong> โดยตรงในหน้าเว็บเพื่อให้กรอกและบันทึกส่ง LINE ได้เสถียรทันทีแม้บนมือถือ (ถ้าต้องการหน้า A4 แยก กดปุ่ม “เปิด brief.miximage.shop ↗” ได้ครับ)</span>
+      </div>
+
+      <!-- THE BRIEF SHEET -->
+      <form class="brief-sheet" id="brief-form" novalidate>
+        <div class="brief-head">
+          <div class="brief-title-grp">
+            <img src="https://s.imgz.io/2026/12/19/miximage-logo-nattanont6f3e8774f2979151.png" alt="MIX IMAGE" data-html2canvas-ignore="true">
+            <div>
+              <h3>ใบรับงานผลิตเพลงและเสียง</h3>
+              <p>Mix Image Art&amp;Audio · Music Production Brief (brief.miximage.shop)</p>
+            </div>
+          </div>
+          <div class="brief-meta">
+            <div class="fgroup">
+              <label class="flabel" for="job-no">เลขที่ใบงาน</label>
+              <input type="text" class="finput mono" id="job-no" autocomplete="off">
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="job-date">วันที่รับงาน</label>
+              <input type="date" class="finput mono" id="job-date">
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="due-date">กำหนดส่งงาน</label>
+              <input type="date" class="finput mono" id="due-date">
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Client & Project -->
+        <div class="brief-sec">
+          <div class="brief-sec-hd">
+            <h4><span class="metal-num">1</span> ข้อมูลลูกค้าและโปรเจกต์</h4>
+            <span class="en">Client &amp; Project Info</span>
+          </div>
+          <div class="bgrid-3">
+            <div class="fgroup">
+              <label class="flabel" for="client-name">ชื่อลูกค้า / ชื่อแบรนด์ <span class="req">*</span></label>
+              <input type="text" class="finput" id="client-name" placeholder="ระบุชื่อลูกค้าหรือชื่อร้าน/องค์กร">
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="client-contact">เบอร์โทร / LINE ID <span class="req">*</span></label>
+              <input type="text" class="finput" id="client-contact" placeholder="08x-xxx-xxxx / @lineid">
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="song-title">ชื่อเพลง / ชื่อโปรเจกต์</label>
+              <input type="text" class="finput" id="song-title" placeholder="ระบุชื่อเพลง (หากมี)">
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:10px">
+            <span class="flabel">วัตถุประสงค์การใช้งาน (เลือกได้มากกว่า 1 ข้อ)</span>
+            <div class="chip-row" data-group="usage" data-mode="multi">
+              <button type="button" class="bchip" aria-pressed="false" data-value="เพลงแบรนด์ / โฆษณา">เพลงแบรนด์ / โฆษณา</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="เพลงประจำร้าน / องค์กร">เพลงประจำร้าน / องค์กร</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="เพลงมอบให้คนพิเศษ / โอกาสสำคัญ">เพลงมอบให้คนพิเศษ</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="คอนเทนต์ TikTok / YouTube / Reels">TikTok / YouTube / Reels</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="เพลงศิลปิน / เผยแพร่สตรีมมิ่ง">เพลงศิลปิน / สตรีมมิ่ง</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Genre, Mood & Tempo -->
+        <div class="brief-sec">
+          <div class="brief-sec-hd">
+            <h4><span class="metal-num">2</span> แนวเพลง อารมณ์ และจังหวะ</h4>
+            <span class="en">Genre, Mood &amp; Tempo</span>
+          </div>
+          <div class="fgroup">
+            <span class="flabel">แนวเพลงหลัก (Genre)</span>
+            <div class="chip-row" data-group="genre" data-mode="multi">
+              <button type="button" class="bchip" aria-pressed="false" data-value="Pop">Pop</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="R&B / Soul">R&amp;B / Soul</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Lo-fi / Chill">Lo-fi / Chill</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Acoustic / Ballad">Acoustic / Ballad</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Rock / Indie">Rock / Indie</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="ลูกทุ่ง / หมอลำโมเดิร์น">ลูกทุ่ง / หมอลำโมเดิร์น</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Hip-Hop / Rap">Hip-Hop / Rap</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="EDM / Electronic">EDM / Electronic</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Jazz / Bossa">Jazz / Bossa</button>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:10px">
+            <span class="flabel">อารมณ์เพลง (Mood &amp; Vibe)</span>
+            <div class="chip-row" data-group="mood" data-mode="multi">
+              <button type="button" class="bchip" aria-pressed="false" data-value="อบอุ่น / จริงใจ">อบอุ่น / จริงใจ</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="สนุก / สดใส / ติดหู">สนุก / สดใส / ติดหู</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="ซึ้ง / เศร้า / กินใจ">ซึ้ง / เศร้า / กินใจ</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="เท่ / พรีเมียม / ทันสมัย">เท่ / พรีเมียม</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="ฮึกเหิม / มีพลัง">ฮึกเหิม / มีพลัง</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="ผ่อนคลาย / สบาย ๆ">ผ่อนคลาย / สบาย ๆ</button>
+            </div>
+          </div>
+          <div class="bgrid-2" style="margin-top:10px">
+            <div class="fgroup">
+              <span class="flabel">จังหวะ / ความเร็ว (Tempo)</span>
+              <div class="chip-row" data-group="tempo" data-mode="single">
+                <button type="button" class="bchip" aria-pressed="false" data-value="ช้า (60–85 BPM)">ช้า (60–85)</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="กลาง (86–115 BPM)">กลาง (86–115)</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="เร็ว (116+ BPM)">เร็ว (116+)</button>
+              </div>
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="ref-track">เพลงอ้างอิง / ลิงก์ YouTube</label>
+              <input type="text" class="finput" id="ref-track" placeholder="ชื่อเพลง ศิลปิน หรือลิงก์อ้างอิงสไตล์">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Vocal & Sound -->
+        <div class="brief-sec">
+          <div class="brief-sec-hd">
+            <h4><span class="metal-num">3</span> เสียงร้อง ภาษา และดนตรี</h4>
+            <span class="en">Vocal &amp; Sound</span>
+          </div>
+          <div class="bgrid-2">
+            <div class="fgroup">
+              <span class="flabel">เสียงร้อง</span>
+              <div class="chip-row" data-group="vocal" data-mode="multi">
+                <button type="button" class="bchip" aria-pressed="false" data-value="ชาย">ชาย</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="หญิง">หญิง</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="คู่ ชาย–หญิง">คู่ ชาย–หญิง</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="บรรเลง (ไม่มีเสียงร้อง)">บรรเลงล้วน</button>
+              </div>
+            </div>
+            <div class="fgroup">
+              <span class="flabel">ภาษา</span>
+              <div class="chip-row" data-group="language" data-mode="multi">
+                <button type="button" class="bchip" aria-pressed="false" data-value="ไทย">ไทย</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="อังกฤษ">อังกฤษ</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="ไทยปนอังกฤษ">ไทยปนอังกฤษ</button>
+                <button type="button" class="bchip" aria-pressed="false" data-value="อีสาน / ท้องถิ่น">อีสาน / ท้องถิ่น</button>
+              </div>
+            </div>
+          </div>
+          <div class="bgrid-3" style="margin-top:10px">
+            <div class="fgroup">
+              <label class="flabel" for="vocal-tone">โทนเสียงร้องที่ต้องการ</label>
+              <input type="text" class="finput" id="vocal-tone" placeholder="เช่น นุ่มทุ้ม, ใสสดใส, แหบเสน่ห์">
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="instruments">เครื่องดนตรีเด่น / สไตล์ซาวด์</label>
+              <input type="text" class="finput" id="instruments" placeholder="เปียโน, กีตาร์โปร่ง, พิณ/แคน, Synth">
+            </div>
+            <div class="fgroup">
+              <label class="flabel" for="duration">ความยาวเพลง</label>
+              <select class="fselect" id="duration">
+                <option value="">-- เลือกความยาว --</option>
+                <option value="30–60 วินาที (Jingle / Short Clip)">30–60 วินาที (Jingle / Short)</option>
+                <option value="1.5–2.5 นาที (Medium)">1.5–2.5 นาที (Medium)</option>
+                <option value="3–4 นาที (Full Song)">3–4 นาที (Full Song)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Structure & Lyrics -->
+        <div class="brief-sec">
+          <div class="brief-sec-hd">
+            <h4><span class="metal-num">4</span> โครงสร้างเพลงและเนื้อหาสำคัญ</h4>
+            <span class="en">Structure &amp; Lyrics</span>
+          </div>
+          <div class="fgroup">
+            <span class="flabel">โครงสร้างเพลง (Song Structure)</span>
+            <div class="chip-row" data-group="structure" data-mode="multi">
+              <button type="button" class="bchip" aria-pressed="false" data-value="Intro">Intro</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Verse 1">Verse 1</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Pre-Chorus">Pre-Chorus</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Chorus (Hook)">Chorus (Hook)</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Verse 2">Verse 2</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Bridge">Bridge</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Solo / Rap">Solo / Rap</button>
+              <button type="button" class="bchip" aria-pressed="false" data-value="Outro">Outro</button>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:10px">
+            <label class="flabel" for="keywords">คีย์เวิร์ด / ชื่อแบรนด์ / ประโยคที่ต้องมีในเพลง</label>
+            <input type="text" class="finput" id="keywords" placeholder="เช่น ชื่อร้าน, สโลแกน, ชื่อคนสำคัญ, คำติดปาก หรือคำที่ห้ามใช้">
+          </div>
+          <div class="fgroup" style="margin-top:10px">
+            <label class="flabel" for="story-brief">เรื่องราว / แนวทางเนื้อเพลง / รายละเอียดเพิ่มเติม</label>
+            <textarea class="ftextarea" id="story-brief" rows="3" placeholder="เล่าเรื่องราว จุดเด่นสินค้า อารมณ์ที่อยากสื่อสาร หรือวางร่างเนื้อเพลงที่เตรียมไว้..."></textarea>
+          </div>
+        </div>
+
+        <!-- 5. Deliverables & Pricing -->
+        <div class="brief-sec">
+          <div class="brief-sec-hd">
+            <h4><span class="metal-num">5</span> รายการส่งมอบและค่าบริการ</h4>
+            <span class="en">Deliverables &amp; Pricing</span>
+          </div>
+          <div class="delivery-split">
+            <div class="fgroup">
+              <span class="flabel">ไฟล์และบริการที่ส่งมอบ</span>
+              <div class="check-list">
+                <label class="check-item"><input type="checkbox" name="deliverables" value="ไฟล์เพลง Mastered (WAV + MP3)" checked> ไฟล์เพลง Mastered คุณภาพสูง (WAV + MP3)</label>
+                <label class="check-item"><input type="checkbox" name="deliverables" value="ไฟล์ดนตรีเปล่า (Instrumental / Karaoke)"> ไฟล์ดนตรีเปล่า (Instrumental / Karaoke)</label>
+                <label class="check-item"><input type="checkbox" name="deliverables" value="เอกสารเนื้อเพลงฉบับสมบูรณ์ (Lyrics Sheet)"> เอกสารเนื้อเพลงฉบับสมบูรณ์ (Lyrics Sheet)</label>
+                <label class="check-item"><input type="checkbox" name="deliverables" value="ออกแบบภาพปกเพลง (Music Cover Art)"> ออกแบบภาพปกเพลง (Music Cover Art)</label>
+                <label class="check-item"><input type="checkbox" name="deliverables" id="deliv-video" value="วิดีโอเพลง / Lyric Video"> วิดีโอเพลง / Lyric Video / MV</label>
+              </div>
+            </div>
+            <div class="well price-box">
+              <div class="prow">
+                <label for="price-total">ค่าบริการผลิต (บาท)</label>
+                <input type="number" class="finput mono" id="price-total" min="0" step="50" value="990">
+              </div>
+              <div class="prow">
+                <label for="price-deposit">มัดจำแล้ว (บาท)</label>
+                <input type="number" class="finput mono" id="price-deposit" min="0" step="50" value="0">
+              </div>
+              <div class="prow">
+                <label for="revisions">สิทธิ์การแก้ไข</label>
+                <input type="text" class="finput" id="revisions" value="2 ครั้ง">
+              </div>
+              <div class="prow total">
+                <span>คงเหลือชำระวันส่งงาน</span>
+                <span class="bal" id="price-balance">฿990</span>
+              </div>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:10px">
+            <label class="flabel" for="notes">หมายเหตุ / เงื่อนไขเพิ่มเติม</label>
+            <input type="text" class="finput" id="notes" placeholder="ช่องทางส่งไฟล์, สิทธิ์ใช้งานเชิงพาณิชย์ หรือข้อตกลงเพิ่มเติม">
+          </div>
+        </div>
+
+        <div class="brief-footer">
+          <span><strong>Mix Image Art&amp;Audio</strong> · ร้านพิศ (ข้างกสิกรไทย) 477 หมู่ 1 ต.บรบือ อ.บรบือ จ.มหาสารคาม 44130</span>
+          <span>โทร 081-592-1229 · LINE @919zkplo · YouTube @mixnattanont</span>
+        </div>
+      </form>
+
+      <div class="plate brief-submit-bar no-print">
+        <div style="font-size:13.5px;color:var(--ink-2)">
+          <b class="engrave">กรอกเสร็จแล้ว?</b> เซฟใบงานเป็น JPG/PDF หรือกดส่งข้อความสรุปเข้า LINE ได้ทันที
+        </div>
+        <div class="brief-actions">
+          <button type="button" class="btn" id="btnBriefCopyBottom">คัดลอกสรุป</button>
+          <button type="button" class="btn dark" id="btnBriefJpgBottom">🖼️ เซฟเป็น JPG</button>
+          <a class="btn line" id="btnBriefLineBottom" href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener">💬 เซฟ &amp; ส่งเข้า LINE @919zkplo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SUMMARY MODAL -->
+<div class="brief-modal" id="briefModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="brief-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3 class="engrave" style="font-size:18px">สรุปบรีฟผลิตเพลง (พร้อมส่ง LINE)</h3>
+      <button type="button" class="btn sm" id="closeBriefModal">ปิด ✕</button>
+    </div>
+    <pre class="well" id="briefModalText"></pre>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn dark" id="copyBriefModal">คัดลอกข้อความ</button>
+      <a class="btn line" id="sendBriefModalLine" href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener">💬 เปิดแชท LINE @919zkplo</a>
+    </div>
+  </div>
 </div>
 
-<a class="fab" href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener">💬 LINE @919zkplo</a>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="https://s.imgz.io/2026/12/19/miximage-logo-nattanont6f3e8774f2979151.png" alt="MIX IMAGE NATTANONT">
+        <div class="footer-meta">
+          <b>MIX IMAGE ART&amp;AUDIO (ร้านสร้างภาพ)</b><br>
+          ร้านพิศ (ข้างธนาคารกสิกรไทย) 477 หมู่ 1 ต.บรบือ อ.บรบือ จ.มหาสารคาม 44130<br>
+          โทร: <b>081-592-1229</b> · PromptPay: <b>0815921229</b><br>
+          LINE OA: <b>@919zkplo</b> · เปิดรับงานออนไลน์ 10:00–22:00 น. ทุกวัน
+        </div>
+        <div class="footer-links">
+          <a href="index.html">ล็อบบี้</a>
+          <a href="image.html">ภาพ &amp; กราฟิค</a>
+          <a href="music.html">เพลง &amp; VDO</a>
+          <a href="https://brief.miximage.shop/" target="_blank" rel="noopener">brief.miximage.shop</a>
+          <a href="https://lyric.miximage.shop/" target="_blank" rel="noopener">lyric.miximage.shop</a>
+        </div>
+      </div>
 
+      <div class="footer-qr">
+        <img loading="lazy" src="https://s.imgz.io/2026/12/19/miximage-line-qrcbbf69567027913a.png" alt="สแกน LINE OA @919zkplo">
+        <div style="font-size:13px;font-weight:600" class="engrave">สแกนเพิ่มเพื่อน LINE</div>
+        <div class="mono" style="font-size:12px;color:var(--ink-muted)">@919zkplo</div>
+      </div>
+
+      <div class="footer-map">
+        <iframe loading="lazy" src="https://www.google.com/maps?q=16.041440,103.119192&z=16&output=embed" title="แผนที่ร้าน MIX IMAGE อ.บรบือ"></iframe>
+        <a class="btn sm block" style="margin-top:8px" href="https://maps.google.com/?q=16.041440,103.119192" target="_blank" rel="noopener">เปิดแผนที่นำทาง Google Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <span>© MIX IMAGE ART&amp;AUDIO · miximage.shop</span>
+      <span>Matte Silver Engraved Edition · Music Brief integrated from brief.miximage.shop</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM DOCK -->
+<nav class="mobile-dock" aria-label="เมนูลัดมือถือ">
+  <a href="index.html"><span class="di">⌂</span>ล็อบบี้</a>
+  <a href="image.html"><span class="di">▣</span>ภาพ/กราฟิค</a>
+  <a href="music.html" aria-current="page"><span class="di">♪</span>เพลง/VDO</a>
+  <a class="dock-line" href="https://line.me/R/ti/p/@919zkplo" target="_blank" rel="noopener"><span class="di">💬</span>LINE</a>
+</nav>
+
+<script src="assets/js/silver-studio.js"></script>
 <script>
 (() => {
   'use strict';
+  const { esc, toast, copyText, bindZoom, bindYouTubeLite } = MIX_UI;
 
-  /* ===================================================================
-     [ANTIGRAVITY DATA ZONE 1: ข้อมูลร้าน & LINE OA]
-     =================================================================== */
-  const SHOP = {
-    name: 'MIX IMAGE ART&AUDIO (ร้านสร้างภาพ)',
-    lineId: '@919zkplo',
-    lineAdd: 'https://line.me/R/ti/p/@919zkplo',
-    lineMsg: 'https://line.me/R/oaMessage/@919zkplo/?',
-    avatar: 'https://profile.line-scdn.net/0hv3pOMmfGKRxNNjWtHfFWS3FzJ3E6GC9UNVAzLWxidys3BG1Nc1Blcj9lcS03VDtCdgUyc280dX9g',
-    promptpay: '0815921229',
-    assetBase: '' // ใช้พาธสัมพัทธ์กับโฟลเดอร์ assets/ ในโปรเจกต์โดยตรง
+  /* ---------- 1. REAL @MIXNATTANONT VDO & MUSIC CATALOG (4 CATEGORIES) ---------- */
+  const CAT_LABELS = {
+    short:  'คลิปสั้น',
+    promo:  'โปรโมทสินค้า / แบรนด์',
+    teaser: 'ตัวอย่าง MV',
+    fullmv: 'MV เต็มเพลง'
   };
 
-  /* ===================================================================
-     [ANTIGRAVITY DATA ZONE 2: หมวดหมู่การ์ด & สี RGB ประจำหมวด]
-     =================================================================== */
-  const CATS = {
-    youtube: { name: 'ผลงานเพลง YouTube (6)', rgb: '255,74,116' },
-    service: { name: 'แพ็กเกจรับทำเพลง (4)',   rgb: '178,128,255' },
-    quality: { name: 'มาตรฐานเสียงสตูดิโอ (4)', rgb: '38,214,164' }
-  };
+  const VIDEOS = [
+    // คลิปสั้น (Shorts)
+    { yt: 'O0koYQgK6pA', cat: 'short', dur: 'SHORT · 1:00', title: 'กินข้าวยัง — เพลงสั้น 1 นาที', desc: 'ตัวอย่างเพลงสั้นติดหู เหมาะสำหรับคอนเทนต์ TikTok / Reels / YouTube Shorts', price: 590 },
+    { yt: 'XYoyQhAgsro', cat: 'short', dur: 'SHORT', title: 'ไฟล์ดิบของหัวใจ (Short Clip)', desc: 'คลิปสั้นเล่าเรื่องอารมณ์เพลงแบบไม่ผ่านฟิลเตอร์ สร้างการจดจำบนฟีดโซเชียล', price: 590 },
+    { yt: 'X27qKctJwZM', cat: 'short', dur: 'SHORT', title: 'เมื่อรองเท้าหายไป — Isan Trap Short', desc: 'คลิปสั้นเล่าเรื่องจังหวะสนุกสไตล์อีสานแทรป ดึงคนดูตั้งแต่วินาทีแรก', price: 590 },
 
-  const NOTES = {
-    brand:   'โหมดเพลงโฆษณา / แบรนด์: เน้นท่อนฮุกจำง่าย ใส่ชื่อร้าน จุดขาย สโลแกน สำหรับยิงแอด TikTok, Reels, Facebook และเปิดหน้าร้าน',
-    gift:    'โหมดเพลงของขวัญวันสำคัญ: แต่งจากเรื่องราวจริงสำหรับงานแต่งงาน วันเกิด วันครบรอบ หรือเกษียณอายุ พร้อม Lyric MV',
-    cafe:    'โหมดเพลงเปิดในร้าน / คาเฟ่: ดนตรีฟังสบายสร้างบรรยากาศในร้านกาแฟ ร้านอาหาร โรงแรม ไม่ติดลิขสิทธิ์ 100%',
-    creator: 'โหมดเพลงช่องครีเอเตอร์: เพลงประจำช่อง YouTube / TikTok / Podcast เปิดสร้างรายได้ได้เต็มรูปแบบ ไม่ติดเคลม'
-  };
+    // โปรโมทสินค้า / แบรนด์ (Promo & Commercial)
+    { yt: 'SbZHmyVXPrs', cat: 'promo', dur: '3:25', title: 'สุขใจที่บรบือ (Borabue Funky Groove)', desc: 'เพลงโปรโมตสถานที่/ร้านค้า จังหวะ Funky สดใส จำง่าย ใส่ชื่อแบรนด์ได้', price: 590 },
+    { yt: 'QW9Zh011HHs', cat: 'promo', dur: '2:54', title: 'CYBER-RANAT (ตัดสินด้วยอะไร)', desc: 'ไทยฟิวชันระนาดเอก × Trap Beat เหมาะกับคลิปเปิดตัวสินค้าและแอดไวรัล', price: 990 },
+    { yt: 'Xp57qlBjbPY', cat: 'promo', dur: 'PROMO', title: 'MIX NATTANON — Isan Trap 7 ซิงเกิล Promo', desc: 'ตัวอย่างคลิปโปรโมตอัลบั้ม/สินค้า จังหวะโจ๊ะสะดุดหู เหมาะยิงแอด TikTok', price: 590 },
+    { yt: 'ETybTqmNsZw', cat: 'promo', dur: '3:32', title: 'เสียงแคน แดนบรบือ — อีสานโมเดิร์น', desc: 'ผสานเสียงแคน-พิณอีสานเข้ากับดนตรีสมัยใหม่ สร้างเอกลักษณ์ให้แบรนด์ท้องถิ่น', price: 990 },
 
-  /* ===================================================================
-     [ANTIGRAVITY DATA ZONE 3: เพลย์ลิสต์ 6 เพลงใน Hero Player]
-     =================================================================== */
-  const TRACKS = [
-    { yt: 'SbZHmyVXPrs', dur: '3:24', title: '1. สุขใจที่บรบือ (Borabue Funky Groove) — เพลงแบรนด์/โปรโมตสดใส', sub: 'จังหวะ Funky สดใสติดหู สำหรับเพลงประจำร้านค้า แบรนด์ และโปรโมตสถานที่', meta: 'แนวเพลง: Funky Groove / Commercial Pop สดใส • ผลงานจากช่อง MIX NATTANON' },
-    { yt: 'ETybTqmNsZw', dur: '3:31', title: '2. เสียงแคน แดนบรบือ — เพลงลูกทุ่งอินดี้ / อีสานโมเดิร์น', sub: 'ผสานกลิ่นอายเสียงแคน-พิณอีสานเข้ากับดนตรีสมัยใหม่ โดย MIX NATTANONT', meta: 'แนวเพลง: ลูกทุ่งอีสานโมเดิร์น • ผสานเสียงแคน-พิณพื้นบ้านเข้ากับซาวด์ร่วมสมัย' },
-    { yt: 'WlF9N4ezPws', dur: '3:34', title: '3. เงาเสียง (Echoes of You) [Official MV] — Pop / R&B / Hip-Hop', sub: 'ซาวด์โมเดิร์น Pop R&B ผสานท่อนแร็พและมิวสิกวิดีโอ AI 4K เต็มรูปแบบ', meta: 'แนวเพลง: Modern Thai Pop / R&B / Hip-Hop • โครงสร้าง Suno Pro + AI Mastering 24-bit' },
-    { yt: 'TJU4VN54tck', dur: '4:38', title: '4. กลับไปซบตักแม่ — เพลงอบอุ่นหัวใจ (เพลงของขวัญโอกาสพิเศษ)', sub: 'ร้อยเรียงเรื่องราวความผูกพันและครอบครัว สำหรับเป็นของขวัญวันสำคัญ', meta: 'แนวเพลง: Acoustic / Warm Ballad ซึ้งอบอุ่นหัวใจ • สำหรับเพลงครอบครัวและของขวัญ' },
-    { yt: 'ooaI-Ls67gI', dur: '3:06', title: '5. มุมเดิม (Same Corner) — เพลงป๊อปฟังสบาย / เปิดคลอในคาเฟ่', sub: 'มู้ดร้านกาแฟอบอุ่นละมุนหู สำหรับเปิดคลอในร้านค้า คาเฟ่ และรีสอร์ต', meta: 'แนวเพลง: Acoustic Cafe Pop ฟังสบาย • เหมาะสำหรับเปิดในร้านกาแฟ คาเฟ่ และช่อง Vlog' },
-    { yt: 'QW9Zh011HHs', dur: '2:54', title: '6. CYBER-RANAT (ตัดสินด้วยอะไร) — ไทยฟิวชัน × Trap Beat สุดล้ำ', sub: 'ผสานเสียงระนาดเอกไทยเข้ากับ Trap Beat ดิจิทัล เหมาะกับแคมเปญโฆษณาไวรัล', meta: 'แนวเพลง: Thai Traditional Ranat Ek × Modern Trap Beat • ซาวด์เอกลักษณ์สำหรับโฆษณา' }
+    // ตัวอย่าง MV / Visualizer (MV Preview & Teaser)
+    { yt: '6dz3gRfQ0XU', cat: 'teaser', dur: 'TEASER', title: 'อยู่ที่มุมเดิม (MV 4K Teaser)', desc: 'ตัวอย่างตัดต่อทีเซอร์โปรโมตก่อนปล่อย MV 4K เต็มเพลง รองรับแนวตั้ง 9:16', price: 990 },
+    { yt: 'tKb640FA1ME', cat: 'teaser', dur: 'TEASER', title: 'ลบเธอไม่ได้สักที (MV Teaser)', desc: 'ทีเซอร์มู้ดเศร้าอารมณ์ภาพยนตร์ พร้อมซับเนื้อเพลงและซาวด์ดีไซน์ดึงดูดใจ', price: 990 },
+    { yt: '1-ahBCVR724', cat: 'teaser', dur: '4:05', title: 'NEXT LEVEL (Make It Real) — Official Visualizer', desc: 'ตัวอย่าง Audio Visualizer โมชันลื่นตา สำหรับปล่อยเพลงลง YouTube/Social', price: 1490 },
+
+    // MV เต็มเพลง & อัลบั้ม (Full MV & Full Album)
+    { yt: '_uyw7pLlixg', cat: 'fullmv', dur: '3:03', title: 'Midnight Monsoon — Official 4K MV', desc: 'มิวสิกวิดีโอ AI 4K เต็มรูปแบบ โทนมืดครึ้มอบอุ่น งานตัดต่อพร้อมปล่อยช่อง', price: 1490 },
+    { yt: '9X2i4C4SAFw', cat: 'fullmv', dur: '4:33', title: 'ผู้ฟังในความมืด — Official 4K MV', desc: 'MV เต็มเพลงเล่าเรื่องซึ้งกินใจ ความคมชัด 4K มาสเตอร์ริ่งมาตรฐาน YouTube', price: 1490 },
+    { yt: 'WlF9N4ezPws', cat: 'fullmv', dur: '3:35', title: 'เงาเสียง (Echoes of You) — Official MV', desc: 'Pop / R&B / Hip-Hop ซาวด์โมเดิร์นพร้อมงานภาพมิวสิกวิดีโอเต็มเพลง', price: 1490 },
+    { yt: 'BS0HUc6d5R8', cat: 'fullmv', dur: '3:17', title: 'วางใจไว้ตรงนี้ — เพลงฮีลใจเติมกำลังใจ', desc: 'ซิงเกิลอบอุ่นพร้อม Lyric / ภาพเคลื่อนไหว เหมาะทำเพลงของขวัญและองค์กร', price: 990 },
+    { yt: '2vmVHcb5hcw', cat: 'fullmv', dur: '3:18', title: 'พิงหลังตรงนี้ (Charge Up) — Full Song', desc: 'เพลงให้กำลังใจโทนอุ่น ฟังสบาย มาสเตอร์ริ่งใสสะอาดระดับสตรีมมิ่ง', price: 990 },
+    { yt: 'TJU4VN54tck', cat: 'fullmv', dur: '4:38', title: 'กลับไปซบตักแม่ — Warm Acoustic Ballad', desc: 'เพลงครอบครัวอบอุ่นซึ้งใจ ยอดนิยมสำหรับสั่งเป็นเพลงของขวัญวันสำคัญ', price: 1490 },
+    { yt: 'ooaI-Ls67gI', cat: 'fullmv', dur: '3:06', title: 'มุมเดิม (Same Corner) — Acoustic Cafe', desc: 'เพลงเปิดคลอสร้างบรรยากาศในคาเฟ่ ร้านอาหาร โรงแรม ไม่ติดลิขสิทธิ์', price: 990 },
+    { yt: 'vzxjuDqZgAY', cat: 'fullmv', dur: '29:00', title: 'รวม 8 เพลงฮีลใจฟังต่อเนื่อง [FULL ALBUM]', desc: 'ตัวอย่างโปรเจกต์อัลบั้มเปิดในร้าน/คาเฟ่ ฟังยาว 29 นาทีไม่ซ้ำอารมณ์', price: 1490 },
+    { yt: 'Upq-A1VmajU', cat: 'fullmv', dur: '1:54:36', title: 'รวม 32 เพลง ปี 2026 [FULL ALBUM]', desc: 'รวมผลงานชุดใหญ่จาก MIX NATTANONT ฟังต่อเนื่องเกือบ 2 ชั่วโมงเต็ม', price: 1490 }
   ];
 
-  /* ===================================================================
-     [ANTIGRAVITY DATA ZONE 4: การ์ดทั้งหมด 14 การ์ด ตามต้นฉบับ]
-     =================================================================== */
-  const ITEMS = [
-    /* --- 6 การ์ดตัวอย่างผลงานเพลง YouTube --- */
-    {
-      id: 1, cat: 'youtube', ratio: '590–990 ฿', sample: true, yt: 'SbZHmyVXPrs', dur: '3:24',
-      selectPrice: 990, selectGenre: 'Pop / T-Pop สดใสติดหู',
-      en: '1. สุขใจที่บรบือ (Borabue Funky Groove)',
-      th: 'จังหวะ Funky Groove สนุกสดใส จำง่าย สร้างเอกลักษณ์ให้แบรนด์ ร้านค้า หรือองค์กรท้องถิ่นได้อย่างโดดเด่น',
-      mood: 'หัวข้อที่ 1 · เพลงแบรนด์ & โปรโมตสถานที่/ร้านค้า',
-      lines: [['สไตล์ดนตรี', 'Funky Groove / Commercial Pop'], ['ความยาว', '3:24 นาที'], ['ราคาสั่งทำสไตล์นี้', '590–990 ฿']],
-      cta: 'สั่งทำเพลงแบรนด์/โฆษณาสไตล์นี้ (590–990 ฿) →'
-    },
-    {
-      id: 2, cat: 'youtube', ratio: '990 ฿', sample: true, yt: 'ETybTqmNsZw', dur: '3:31',
-      selectPrice: 990, selectGenre: 'ลูกทุ่งอินดี้ / หมอลำโมเดิร์น',
-      en: '2. เสียงแคน แดนบรบือ — MIX NATTANONT',
-      th: 'ผสานเสียงแคนและกลิ่นอายดนตรีอีสานบ้านเฮาเข้ากับซาวด์โมเดิร์นร่วมสมัย ไพเราะกินใจและเข้าถึงผู้ฟังทุกวัย',
-      mood: 'หัวข้อที่ 2 · ลูกทุ่งอินดี้ & อีสานโมเดิร์น',
-      lines: [['สไตล์ดนตรี', 'ลูกทุ่งอินดี้ / อีสานโมเดิร์น'], ['ความยาว', '3:31 นาที'], ['ราคาสั่งทำสไตล์นี้', '990 ฿']],
-      cta: 'สั่งทำเพลงลูกทุ่ง/อีสานโมเดิร์น (990 ฿) →'
-    },
-    {
-      id: 3, cat: 'youtube', ratio: '990 ฿', sample: true, yt: 'WlF9N4ezPws', dur: '3:34',
-      selectPrice: 990, selectGenre: 'Ballad R&B โรแมนติก',
-      en: '3. เงาเสียง (Echoes of You) [Official MV]',
-      th: 'เพลง Pop / R&B / Hip-Hop เมโลดี้ติดหู บีตแน่นคมชัดระดับสตรีมมิ่ง พร้อมงานภาพมิวสิกวิดีโอคุณภาพสูง',
-      mood: 'หัวข้อที่ 3 · T-Pop / R&B / Hip-Hop ร่วมสมัย',
-      lines: [['สไตล์ดนตรี', 'T-Pop / R&B / Hip-Hop'], ['ความยาว', '3:34 นาที'], ['ราคาสั่งทำสไตล์นี้', '990 ฿']],
-      cta: 'สั่งทำเพลง Pop / Hip-Hop / R&B (990 ฿) →'
-    },
-    {
-      id: 4, cat: 'youtube', ratio: '1,490 ฿', sample: true, yt: 'TJU4VN54tck', dur: '4:38',
-      selectPrice: 1490, selectGenre: 'Acoustic ซึ้งอบอุ่น / คาเฟ่',
-      en: '4. กลับไปซบตักแม่ — MIX NATTANON',
-      th: 'บทเพลงอบอุ่นถ่ายทอดความรักและความผูกพัน เหมาะสำหรับสั่งทำเป็นเพลงของขวัญให้ครอบครัว งานแต่งงาน วันเกิด หรือเกษียณอายุ',
-      mood: 'หัวข้อที่ 4 · เพลงครอบครัว & ของขวัญโอกาสพิเศษ',
-      lines: [['สไตล์ดนตรี', 'Warm Acoustic Ballad'], ['ความยาว', '4:38 นาที'], ['ราคาเซ็ตเพลง + MV', '1,490 ฿']],
-      cta: 'สั่งทำเพลงของขวัญ + MV (1,490 ฿) →'
-    },
-    {
-      id: 5, cat: 'youtube', ratio: '990 ฿', sample: true, yt: 'ooaI-Ls67gI', dur: '3:06',
-      selectPrice: 990, selectGenre: 'Acoustic ซึ้งอบอุ่น / คาเฟ่',
-      en: '5. มุมเดิม (Same Corner) — MIX NATTANON',
-      th: 'เพลงป๊อปอะคูสติกมู้ดร้านกาแฟ ฟังสบายละมุนหู เหมาะสำหรับทำเพลงเปิดคลอสร้างบรรยากาศในคาเฟ่ ร้านอาหาร โรงแรม และช่อง Vlog',
-      mood: 'หัวข้อที่ 5 · เพลงเปิดในร้านคาเฟ่ & ฟังสบาย',
-      lines: [['สไตล์ดนตรี', 'Acoustic Cafe Pop'], ['ความยาว', '3:06 นาที'], ['ราคาสั่งทำสไตล์นี้', '990 ฿']],
-      cta: 'สั่งทำเพลงเปิดในร้าน/คาเฟ่ (990 ฿) →'
-    },
-    {
-      id: 6, cat: 'youtube', ratio: '990 ฿', sample: true, yt: 'QW9Zh011HHs', dur: '2:54',
-      selectPrice: 990, selectGenre: 'ไทยฟิวชัน × Trap Beat ไวรัล',
-      en: '6. CYBER-RANAT (ตัดสินด้วยอะไร)',
-      th: 'ผสานเสียงระนาดเอกไทยเข้ากับ Trap Beat ดิจิทัลสุดล้ำ ท่อนฮุกดึงดูดใจตั้งแต่วินาทีแรก เหมาะสำหรับคลิปไวรัล TikTok/Reels และเปิดตัวสินค้า',
-      mood: 'หัวข้อที่ 6 · ไทยฟิวชัน × Trap Beat (โฆษณาไวรัล)',
-      lines: [['สไตล์ดนตรี', 'Thai Ranat Ek × Trap Beat'], ['ความยาว', '2:54 นาที'], ['ราคาสั่งทำสไตล์นี้', '990 ฿']],
-      cta: 'สั่งทำเพลงไทยฟิวชัน/ไวรัล (990 ฿) →'
-    },
-
-    /* --- 4 การ์ดบริการรับทำเพลงและเสียงสั่งทำรายชิ้น --- */
-    {
-      id: 7, cat: 'service', ratio: '590 บาท / เพลง', selectPrice: 590,
-      en: '1. เพลงโฆษณาสั้น / Jingle แบรนด์',
-      th: 'ความยาว 30–60 วินาที เน้นท่อนฮุกจำง่าย ใส่ชื่อร้าน จุดขาย และเบอร์ติดต่อ สำหรับเปิดหน้าร้านหรือยิงแอด TikTok / Reels / Facebook',
-      mood: 'สำหรับร้านค้า & TikTok',
-      img: 'assets/images/tool-music-main.png',
-      lines: [['ความยาว', '30–60 วินาที'], ['เนื้อร้อง', 'แต่งใหม่ใส่ชื่อร้าน + จุดขาย'], ['ไฟล์ส่งมอบ', 'WAV 24-bit + MP3'], ['ราคา', '590 บาท / เพลง']],
-      cta: 'เลือกบริการนี้ →'
-    },
-    {
-      id: 8, cat: 'service', ratio: '990 บาท / เพลง', sample: true, selectPrice: 990,
-      en: '2. เพลงเต็มเชิงพาณิชย์ 100%',
-      th: 'ความยาว 2.30–4.00 นาที แต่งเนื้อร้องใหม่ 100% ครบโครงสร้าง (Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro) พร้อมไฟล์ WAV 24-bit + MP3',
-      mood: 'ยอดนิยม · เพลงเต็มสมบูรณ์',
-      img: 'assets/images/tool-mastering.png',
-      lines: [['ความยาว', '2:30–4:00 นาที'], ['โครงสร้าง', 'ครบ Intro / Verse / Chorus / Outro'], ['ไฟล์ส่งมอบ', 'WAV 24-bit + MP3'], ['ราคา', '990 บาท / เพลง']],
-      cta: 'เลือกบริการนี้ →'
-    },
-    {
-      id: 9, cat: 'service', ratio: '1,490 บาท / เซ็ต', selectPrice: 1490,
-      en: '3. เพลงของขวัญ & วิดีโอเนื้อเพลง',
-      th: 'แต่งเพลงจากเรื่องราวจริงสำหรับงานแต่งงาน วันครบรอบ วันเกิด หรืองานมุทิตาจิตเกษียณอายุราชการ พร้อมทำคลิป Lyric Video ใส่ภาพความทรงจำ',
-      mood: 'ของขวัญวันสำคัญ · เพลง + Lyric MV',
-      img: 'assets/images/tool-music-result.png',
-      lines: [['เนื้อหา', 'แต่งจากเรื่องราวจริงของคุณ'], ['วิดีโอ', 'คลิป Lyric Video ใส่ภาพความทรงจำ'], ['ไฟล์ส่งมอบ', 'MP4 Full HD + WAV + MP3'], ['ราคา', '1,490 บาท / เซ็ต']],
-      cta: 'เลือกบริการนี้ →'
-    },
-    {
-      id: 10, cat: 'service', ratio: '350 บาท / เพลง', selectPrice: 350,
-      en: '4. AI Mastering & แยก Stem',
-      th: 'ยกระดับไฟล์เพลงที่มีอยู่ให้ใส มีมิติ และดังได้มาตรฐานสตรีมมิ่ง (Spotify/YouTube/TikTok) หรือแยกเสียงร้อง/ดนตรี (Backing Track)',
-      mood: 'งานเสียงคุณภาพสูง · ZeroDay DSP',
-      img: 'assets/work/loudness-guide-2026.jpg',
-      lines: [['Loudness', '−14 LUFS / −9 LUFS TikTok'], ['True Peak', '−1.0 dBTP'], ['แยกไลน์', 'Vocal / Instrumental Stem'], ['ราคา', '350 บาท / เพลง']],
-      cta: 'เลือกบริการนี้ →'
-    },
-
-    /* --- 4 การ์ดมาตรฐานควบคุมคุณภาพเสียงระดับสตูดิโอ --- */
-    {
-      id: 11, cat: 'quality', ratio: '250–500Hz', selectPrice: 350,
-      en: '🎛️ Harmonic EQ',
-      th: 'ตัดเสียงสะท้อนความถี่กวนในย่าน 250–500Hz และเพิ่มความใสโปร่งให้เสียงร้องฟังชัดทุกคำ',
-      mood: 'ZeroDay Multi-AI DSP',
-      lines: [['ย่านความถี่ที่จูน', '250–500Hz De-mud'], ['ผลลัพธ์', 'เสียงร้องใสโปร่ง ไม่ขุ่นมัว']],
-      cta: 'ปรึกษางานเสียงทาง LINE →'
-    },
-    {
-      id: 12, cat: 'quality', ratio: '−14 LUFS', selectPrice: 350,
-      en: '🔊 −14 LUFS Norm',
-      th: 'ความดังมาตรฐานสตรีมมิ่งระดับโลก (Spotify / YouTube / Apple Music) ไม่โดนระบบลดระดับเสียงอัตโนมัติ',
-      mood: 'Streaming Standard',
-      lines: [['Integrated Loudness', '−14 LUFS'], ['True Peak Ceiling', '−1.0 dBTP']],
-      cta: 'ปรึกษางานเสียงทาง LINE →'
-    },
-    {
-      id: 13, cat: 'quality', ratio: '−9 LUFS', selectPrice: 590,
-      en: '📱 −9 LUFS TikTok',
-      th: 'เร่งพลังเสียงให้พุ่งชัดเมื่อเปิดผ่านลำโพงมือถือ ไร้ปัญหาเสียงแตกพร่า ดึงดูดคนดูตั้งแต่วินาทีแรก',
-      mood: 'TikTok / Reels Loudness Boost',
-      lines: [['Target Loudness', '−9 LUFS สำหรับโซเชียล'], ['ลำโพงเป้าหมาย', 'สมาร์ตโฟน & แท็บเล็ต']],
-      cta: 'สั่งทำ Jingle ยิงแอด →'
-    },
-    {
-      id: 14, cat: 'quality', ratio: '100% Rights', selectPrice: 990,
-      en: '📜 สิทธิ์ขาด 100%',
-      th: 'ส่งมอบลิขสิทธิ์เชิงพาณิชย์เต็มตัว นำไปยิงแอดโฆษณา เผยแพร่ทุกแพลตฟอร์ม และสร้างรายได้ถาวร',
-      mood: 'Commercial License 100%',
-      lines: [['สิทธิ์การใช้งาน', 'เชิงพาณิชย์ 100% ถาวร'], ['การรับประกัน', 'ไม่ติดเคลมลิขสิทธิ์']],
-      cta: 'สั่งทำเพลงลิขสิทธิ์แท้ →'
-    }
-  ];
-
-  const state = { mode: 'brand', cat: 'all', q: '', refFiles: [], slipFile: null };
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const pad = n => String(n).padStart(2, '0');
-  const src = p => /^https?:/.test(p) ? p : SHOP.assetBase + p;
-
-  /* ---------- Hero Playlist ---------- */
-  function renderPlaylist(activeIdx = 0) {
-    $('playlistBox').innerHTML = TRACKS.map((t, i) => `
-      <div class="titem${i === activeIdx ? ' active' : ''}" data-idx="${i}">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0">
-          <span class="tplay">▶</span>
-          <div style="min-width:0">
-            <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</div>
-            <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.sub)}</div>
-          </div>
-        </div>
-        <span class="tdur">▶ ${esc(t.dur)}</span>
-      </div>
-    `).join('');
-  }
-
-  $('playlistBox').addEventListener('click', e => {
-    const item = e.target.closest('.titem');
-    if (!item) return;
-    const idx = Number(item.dataset.idx);
-    const t = TRACKS[idx];
-    $('nowPlayingTitle').textContent = t.title;
-    $('nowPlayingMeta').textContent = t.meta;
-    $('ytShowcaseIframe').src = `https://www.youtube.com/embed/${t.yt}?autoplay=1&rel=0&modestbranding=1`;
-    $('ytWatchLink').href = `https://www.youtube.com/watch?v=${t.yt}`;
-    renderPlaylist(idx);
+  // Counts
+  const counts = { all: VIDEOS.length, short: 0, promo: 0, teaser: 0, fullmv: 0 };
+  VIDEOS.forEach(v => counts[v.cat]++);
+  Object.keys(counts).forEach(k => {
+    const el = document.getElementById('cnt-' + k);
+    if (el) el.textContent = `(${counts[k]})`;
   });
 
-  /* ---------- Street Editorial Cards ---------- */
-  function visible() {
-    const q = state.q.trim().toLowerCase();
-    return ITEMS.filter(p => {
-      if (state.cat !== 'all' && p.cat !== state.cat) return false;
-      if (!q) return true;
-      return [p.en, p.th, p.mood, p.ratio, (p.lines || []).flat().join(' ')].join(' ').toLowerCase().includes(q);
+  // Hero Playlist (6 featured)
+  const featured = [
+    VIDEOS.find(v => v.yt === '_uyw7pLlixg'),
+    VIDEOS.find(v => v.yt === 'SbZHmyVXPrs'),
+    VIDEOS.find(v => v.yt === '9X2i4C4SAFw'),
+    VIDEOS.find(v => v.yt === 'ETybTqmNsZw'),
+    VIDEOS.find(v => v.yt === '1-ahBCVR724'),
+    VIDEOS.find(v => v.yt === 'O0koYQgK6pA')
+  ].filter(Boolean);
+
+  const heroPlaylist = document.getElementById('heroPlaylist');
+  heroPlaylist.innerHTML = featured.map((v, i) => `
+    <button type="button" class="pl-item${i === 0 ? ' on' : ''}" data-yt="${esc(v.yt)}">
+      <div style="min-width:0">
+        <div class="pl-title">${i + 1}. ${esc(v.title)}</div>
+        <div class="pl-sub">${esc(CAT_LABELS[v.cat])}</div>
+      </div>
+      <span class="pl-dur">▶ ${esc(v.dur)}</span>
+    </button>
+  `).join('');
+
+  heroPlaylist.addEventListener('click', e => {
+    const btn = e.target.closest('.pl-item');
+    if (!btn) return;
+    const v = VIDEOS.find(x => x.yt === btn.dataset.yt);
+    if (!v) return;
+    heroPlaylist.querySelectorAll('.pl-item').forEach(b => b.classList.toggle('on', b === btn));
+    document.getElementById('nowTitle').textContent = v.title;
+    document.getElementById('nowLink').href = `https://www.youtube.com/watch?v=${v.yt}`;
+    const box = document.getElementById('heroYtBox');
+    box.dataset.yt = v.yt;
+    box.dataset.title = v.title;
+    box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&modestbranding=1" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  });
+
+  // Render 4-category VDO Grid
+  const vdoGrid = document.getElementById('vdoGrid');
+  vdoGrid.innerHTML = VIDEOS.map(v => `
+    <article class="vcard" data-vcat="${v.cat}">
+      <div class="yt-lite" data-yt="${esc(v.yt)}" data-title="${esc(v.title)}">
+        <img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="${esc(v.title)}">
+        <span class="yt-play">▶</span>
+        <span class="yt-dur">${esc(v.dur)}</span>
+      </div>
+      <div class="vcard-body">
+        <div class="vcard-top">
+          <span class="cat-tag">${esc(CAT_LABELS[v.cat])}</span>
+          <a href="https://www.youtube.com/watch?v=${esc(v.yt)}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--ink-soft)">YouTube ↗</a>
+        </div>
+        <h3>${esc(v.title)}</h3>
+        <p>${esc(v.desc)}</p>
+        <div class="vcard-foot">
+          <span class="price-plate">เริ่ม ${v.price.toLocaleString()} ฿</span>
+          <button type="button" class="btn sm js-ref-to-brief" data-ref="https://youtu.be/${esc(v.yt)} (${esc(v.title)})" data-price="${v.price}">อ้างอิงลงบรีฟ →</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  function applyVdoFilter(cat) {
+    document.querySelectorAll('#vdoFilters .pill').forEach(p => p.classList.toggle('on', p.dataset.vcat === cat));
+    vdoGrid.querySelectorAll('.vcard').forEach(card => {
+      card.hidden = cat !== 'all' && card.dataset.vcat !== cat;
     });
   }
+  document.getElementById('vdoFilters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-vcat]');
+    if (btn) applyVdoFilter(btn.dataset.vcat);
+  });
+  document.getElementById('heroJump').addEventListener('click', e => {
+    const btn = e.target.closest('[data-jump]');
+    if (!btn) return;
+    applyVdoFilter(btn.dataset.jump);
+    document.getElementById('vdo-library').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
-  function mediaHTML(p) {
-    if (p.yt) {
-      return `<div class="thumb yt" data-yt="${esc(p.yt)}">
-        <img loading="lazy" src="https://i.ytimg.com/vi/${esc(p.yt)}/hqdefault.jpg" alt="${esc(p.en)}">
-        <span class="dur-badge">▶ ${esc(p.dur || '')}</span>
-      </div>`;
-    }
-    if (p.img) {
-      return `<div class="thumb"><img loading="lazy" src="${esc(src(p.img))}" alt="${esc(p.en)}"></div>`;
-    }
-    return '';
+  /* ---------- 2. INTEGRATED MUSIC BRIEF LOGIC (MATCHING brief.miximage.shop) ---------- */
+  const SEQ_KEY = 'miximage_brief_seq_v1';
+  const SAVED_KEY = 'miximage_brief_saved_v1';
+  let currentSeq = Number(localStorage.getItem(SEQ_KEY)) || 1;
+  const form = document.getElementById('brief-form');
+  const jobNoEl = document.getElementById('job-no');
+  const jobDateEl = document.getElementById('job-date');
+  const dueDateEl = document.getElementById('due-date');
+  const totalEl = document.getElementById('price-total');
+  const depositEl = document.getElementById('price-deposit');
+  const balanceEl = document.getElementById('price-balance');
+
+  function formatJobNo(dateStr, seq) {
+    const d = dateStr ? dateStr.replace(/-/g, '').slice(2) : new Date().toISOString().slice(2, 10).replace(/-/g, '');
+    return `MZ-${d}-${String(seq).padStart(2, '0')}`;
   }
-
-  function cardHTML(p) {
-    const c = CATS[p.cat];
-    const lines = (p.lines || []).map(([k, v]) => `<div class="ln"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
-    const isLong = (p.lines || []).length > 3;
-    return `<article class="card" style="--c:${c.rgb}" data-id="${p.id}">
-      <div class="top">
-        <span class="num">${pad(p.id)}</span>
-        <span class="tag">${esc(c.name)}</span>
-        <span class="ratio">${esc(p.ratio)}</span>
-      </div>
-      ${mediaHTML(p)}
-      <h3>${esc(p.en)}</h3>
-      <p class="th">${esc(p.th)}</p>
-      <div class="meta">
-        ${p.sample ? '<span class="sample">ผลงานจริง @MIXNATTANONT</span>' : ''}
-        <span>${esc(p.mood)}</span>
-      </div>
-      <div class="prompt${isLong ? '' : ' short'}">${lines}</div>
-      <div class="actions">
-        ${isLong ? '<button class="btn more" type="button">ดูทั้งหมด</button>' : ''}
-        <button class="btn primary select-card" type="button">${esc(p.cta || 'เลือกบริการนี้ →')}</button>
-      </div>
-    </article>`;
+  function initBriefDefaults() {
+    const today = new Date().toISOString().slice(0, 10);
+    const due = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+    if (!jobDateEl.value) jobDateEl.value = today;
+    if (!dueDateEl.value) dueDateEl.value = due;
+    if (!jobNoEl.value) jobNoEl.value = formatJobNo(jobDateEl.value, currentSeq);
+    updateBalance();
   }
-
-  function renderFilters() {
-    const items = [['all', 'ทั้งหมด', '178,128,255']].concat(Object.keys(CATS).map(k => [k, CATS[k].name, CATS[k].rgb]));
-    $('filters').innerHTML = items.map(([k, name, rgb]) => {
-      const n = k === 'all' ? ITEMS.length : ITEMS.filter(p => p.cat === k).length;
-      return `<button type="button" class="fchip" data-cat="${k}" style="--c:${rgb}" aria-pressed="${state.cat === k}">${esc(name)}<i>${n}</i></button>`;
-    }).join('');
+  function updateBalance() {
+    const total = Number(totalEl.value) || 0;
+    const dep = Number(depositEl.value) || 0;
+    const bal = Math.max(0, total - dep);
+    balanceEl.textContent = '฿' + bal.toLocaleString();
+    syncLineButtons();
   }
-
-  function render() {
-    const list = visible();
-    $('grid').innerHTML = list.map(cardHTML).join('');
-    $('empty').hidden = list.length > 0;
-    $('count').textContent = `แสดง ${list.length} / ${ITEMS.length} การ์ด`;
+  function getChips(group) {
+    return [...form.querySelectorAll(`.chip-row[data-group="${group}"] .bchip[aria-pressed="true"]`)].map(b => b.dataset.value);
   }
-
-  async function copyText(t) {
-    try { await navigator.clipboard.writeText(t); return true; }
-    catch {
-      const ta = document.createElement('textarea');
-      ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      let ok = false; try { ok = document.execCommand('copy'); } catch {}
-      document.body.removeChild(ta); return ok;
-    }
-  }
-
-  let timer;
-  function toast(msg) {
-    const t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(timer); timer = setTimeout(() => t.classList.remove('show'), 2400);
-  }
-
-  /* ---------- Music Brief Calculator ---------- */
-  function recalc() {
-    const sel = $('musicServiceSelect');
-    const opt = sel.options[sel.selectedIndex];
-    const total = Number(opt.value) || 0;
-    const name = opt.dataset.name || opt.textContent;
-    const isFull = document.querySelector('input[name="musicPayOption"]:checked')?.value === 'full100';
-    const payNow = isFull ? total : Math.ceil(total * 0.5);
-
-    $('sumMusicName').textContent = name;
-    $('sumMusicTotal').textContent = `${total.toLocaleString()} บาท`;
-    $('sumMusicPayLabel').textContent = isFull ? 'ยอดชำระเต็มจำนวน (100%):' : 'ยอดโอนมัดจำเริ่มงาน (50%):';
-    $('sumMusicPayNow').textContent = `${payNow.toLocaleString()} บาท`;
-    if (!$('musicPaidAmount').dataset.touched) $('musicPaidAmount').value = payNow;
-
-    const genre = $('musicGenre').value;
-    const vocal = $('vocalType').value;
-    const story = $('songStory').value.trim() || '-';
-    const refLink = $('refLink').value.trim() || '-';
-    const cust = $('musicCustName').value.trim() || '-';
-    const phone = $('musicCustPhone').value.trim() || '-';
-    const paid = $('musicPaidAmount').value || payNow;
-    const time = $('musicPaidTime').value.trim() || '-';
-    const slip4 = $('musicSlip4').value.trim() || '-';
-    const refs = state.refFiles.length ? state.refFiles.map(f => f.name).join(', ') : 'ไม่มี/ส่งตามในแชท';
-    const slip = state.slipFile ? state.slipFile.name : 'แนบตามในแชท LINE';
-
-    $('generatedMusicText').value = [
-      `🎵 ใบบรีฟสั่งทำเพลง (${SHOP.name})`,
-      `• แพ็กเกจ: ${name}`,
-      `• แนวเพลง: ${genre} | เสียงร้อง: ${vocal}`,
-      `• เรื่องราว/คำสำคัญในเพลง: ${story}`,
-      `• ลิงก์เรฟอ้างอิง: ${refLink}`,
-      `• ไฟล์แนบ (${state.refFiles.length} ไฟล์): ${refs}`,
-      `• ค่าบริการรวม: ${total.toLocaleString()} ฿ | ${isFull ? 'ชำระเต็ม 100%' : 'มัดจำ 50%'}: ${payNow.toLocaleString()} ฿`,
-      `• แจ้งโอน: ${paid} ฿ | เวลา: ${time} | เลขท้ายสลิป: ${slip4} (${slip})`,
-      `• ผู้สั่งทำเพลง: ${cust} (${phone})`
+  function buildSummary() {
+    const val = id => (document.getElementById(id).value || '').trim();
+    const join = arr => arr.length ? arr.join(', ') : '-';
+    const deliverables = [...form.querySelectorAll('input[name="deliverables"]:checked')].map(c => c.value);
+    const total = Number(totalEl.value) || 0;
+    const dep = Number(depositEl.value) || 0;
+    const bal = Math.max(0, total - dep);
+    return [
+      '=== ใบรับงานผลิตเพลง — Mix Image Art&Audio ===',
+      `เลขที่ใบงาน: ${val('job-no') || '-'}`,
+      `วันที่รับงาน: ${val('job-date') || '-'} | กำหนดส่ง: ${val('due-date') || '-'}`,
+      '',
+      '1. ข้อมูลลูกค้าและโปรเจกต์',
+      `- ลูกค้า/แบรนด์: ${val('client-name') || '-'}`,
+      `- ติดต่อ: ${val('client-contact') || '-'}`,
+      `- ชื่อเพลง/โปรเจกต์: ${val('song-title') || '-'}`,
+      `- วัตถุประสงค์: ${join(getChips('usage'))}`,
+      '',
+      '2. แนวเพลง อารมณ์ และจังหวะ',
+      `- แนวเพลง: ${join(getChips('genre'))}`,
+      `- อารมณ์เพลง: ${join(getChips('mood'))}`,
+      `- จังหวะ: ${join(getChips('tempo'))}`,
+      `- เพลงอ้างอิง: ${val('ref-track') || '-'}`,
+      '',
+      '3. เสียงร้อง ภาษา และดนตรี',
+      `- เสียงร้อง: ${join(getChips('vocal'))}${val('vocal-tone') ? ' (' + val('vocal-tone') + ')' : ''}`,
+      `- ภาษา: ${join(getChips('language'))}`,
+      `- เครื่องดนตรี/ซาวด์: ${val('instruments') || '-'}`,
+      `- ความยาว: ${val('duration') || '-'}`,
+      '',
+      '4. โครงสร้างเพลงและเนื้อหาสำคัญ',
+      `- โครงสร้าง: ${join(getChips('structure'))}`,
+      `- คีย์เวิร์ดที่ต้องมี: ${val('keywords') || '-'}`,
+      `- บรีฟเนื้อเพลง: ${val('story-brief') || '-'}`,
+      '',
+      '5. รายการส่งมอบและค่าบริการ',
+      `- ส่งมอบ: ${join(deliverables)}`,
+      `- ค่าบริการ: ฿${total.toLocaleString()} | มัดจำ: ฿${dep.toLocaleString()} | คงเหลือ: ฿${bal.toLocaleString()}`,
+      `- สิทธิ์แก้ไข: ${val('revisions') || '-'}`,
+      `- หมายเหตุ: ${val('notes') || '-'}`
     ].join('\n');
   }
+  function syncLineButtons() {
+    const url = MIX_CONFIG.lineMsg + encodeURIComponent(buildSummary());
+    document.getElementById('btnBriefLineTop').href = url;
+    document.getElementById('btnBriefLineBottom').href = url;
+    document.getElementById('sendBriefModalLine').href = url;
+  }
 
-  /* ---------- Events ---------- */
-  $('modes').addEventListener('click', e => {
-    const b = e.target.closest('button[data-mode]');
-    if (!b) return;
-    state.mode = b.dataset.mode;
-    $('modes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $('modeNote').textContent = NOTES[state.mode];
+  // Chip toggles (multi & single)
+  form.addEventListener('click', e => {
+    const chip = e.target.closest('.bchip');
+    if (!chip) return;
+    const row = chip.closest('.chip-row');
+    if (row.dataset.mode === 'single') {
+      row.querySelectorAll('.bchip').forEach(c => c.setAttribute('aria-pressed', String(c === chip && c.getAttribute('aria-pressed') !== 'true')));
+    } else {
+      const next = chip.getAttribute('aria-pressed') !== 'true';
+      chip.setAttribute('aria-pressed', String(next));
+    }
+    syncLineButtons();
   });
+  form.addEventListener('input', updateBalance);
+  form.addEventListener('change', updateBalance);
 
-  $('filters').addEventListener('click', e => {
-    const b = e.target.closest('.fchip');
-    if (!b) return;
-    state.cat = b.dataset.cat;
-    renderFilters(); render();
-  });
-
-  $('q').addEventListener('input', e => { state.q = e.target.value; render(); });
-
-  $('grid').addEventListener('click', e => {
-    const card = e.target.closest('.card');
-    if (!card) return;
-    const p = ITEMS.find(x => x.id === Number(card.dataset.id));
-    const ytBox = e.target.closest('[data-yt]');
-    if (ytBox && !ytBox.classList.contains('playing')) {
-      ytBox.classList.add('playing');
-      ytBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytBox.dataset.yt}?autoplay=1&rel=0&modestbranding=1" title="${esc(p.en)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-    } else if (e.target.closest('.select-card')) {
-      const sel = $('musicServiceSelect');
-      for (let i = 0; i < sel.options.length; i++) {
-        if (Number(sel.options[i].value) === Number(p.selectPrice || 990)) {
-          sel.selectedIndex = i;
-          break;
-        }
+  // Quick fill from packages or video reference
+  document.addEventListener('click', e => {
+    const pkg = e.target.closest('.js-pkg');
+    if (pkg) {
+      totalEl.value = pkg.dataset.price;
+      if (pkg.dataset.duration) document.getElementById('duration').value = pkg.dataset.duration;
+      if (pkg.dataset.usage) {
+        form.querySelectorAll('.chip-row[data-group="usage"] .bchip').forEach(c => {
+          if (c.dataset.value === pkg.dataset.usage) c.setAttribute('aria-pressed', 'true');
+        });
       }
-      if (p.selectGenre) $('musicGenre').value = p.selectGenre;
-      if (p.yt) $('refLink').value = `https://youtu.be/${p.yt} (${p.en})`;
-      recalc();
-      $('music-order').scrollIntoView({ behavior: 'smooth' });
-      toast(`เลือก "${p.en}" ลงฟอร์มบรีฟเพลงแล้ว`);
-    } else if (e.target.closest('.more')) {
-      const btn = e.target.closest('.more');
-      const open = card.querySelector('.prompt').classList.toggle('open');
-      btn.textContent = open ? 'ย่อ' : 'ดูทั้งหมด';
+      if (pkg.dataset.video) document.getElementById('deliv-video').checked = true;
+      updateBalance();
+      document.getElementById('music-brief').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('เติมข้อมูลแพ็กเกจลงใบรับงานผลิตเพลงแล้ว');
+      return;
+    }
+    const ref = e.target.closest('.js-ref-to-brief');
+    if (ref) {
+      document.getElementById('ref-track').value = ref.dataset.ref;
+      totalEl.value = ref.dataset.price;
+      updateBalance();
+      document.getElementById('music-brief').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('ใส่ลิงก์เพลงอ้างอิงลงในบรีฟแล้ว');
     }
   });
 
-  $('copyAll').addEventListener('click', async () => {
-    const list = visible();
-    if (!list.length) return;
-    const txt = list.map(p => `#${pad(p.id)} ${p.en} (${p.ratio})\n${p.th}\n` + (p.lines || []).map(([k, v]) => `  - ${k}: ${v}`).join('\n')).join('\n\n');
-    const ok = await copyText(txt);
-    toast(ok ? `คัดลอก ${list.length} รายการแล้ว` : 'คัดลอกไม่สำเร็จ');
+  // Save brief locally + advance sequence
+  document.getElementById('btnBriefSave').addEventListener('click', () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+      list.push({ jobNo: jobNoEl.value, savedAt: new Date().toISOString(), summary: buildSummary() });
+      localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+      currentSeq += 1;
+      localStorage.setItem(SEQ_KEY, String(currentSeq));
+    } catch {}
+    syncLineButtons();
+    toast(`บันทึกใบงาน ${jobNoEl.value} เรียบร้อยแล้ว`);
   });
 
-  ['musicServiceSelect', 'musicGenre', 'vocalType', 'songStory', 'refLink', 'musicPaidAmount', 'musicPaidTime', 'musicSlip4', 'musicCustName', 'musicCustPhone'].forEach(id => {
-    $(id).addEventListener('input', e => {
-      if (id === 'musicPaidAmount') e.target.dataset.touched = '1';
-      recalc();
+  // Reset brief
+  document.getElementById('btnBriefReset').addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.bchip[aria-pressed="true"]').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    jobNoEl.value = ''; jobDateEl.value = ''; dueDateEl.value = '';
+    initBriefDefaults();
+    toast('ล้างข้อมูลฟอร์มแล้ว');
+  });
+
+  // Summary Modal
+  const modal = document.getElementById('briefModal');
+  document.getElementById('btnBriefSummary').addEventListener('click', () => {
+    document.getElementById('briefModalText').textContent = buildSummary();
+    syncLineButtons();
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('closeBriefModal').addEventListener('click', () => {
+    modal.classList.remove('on');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+  modal.addEventListener('click', e => {
+    if (e.target === modal) { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); }
+  });
+  document.getElementById('copyBriefModal').addEventListener('click', async () => {
+    await copyText(buildSummary());
+    toast('คัดลอกข้อความสรุปแล้ว ส่งเข้าแชท LINE ได้เลย');
+  });
+  document.getElementById('btnBriefCopyBottom').addEventListener('click', async () => {
+    await copyText(buildSummary());
+    toast('คัดลอกสรุปบรีฟแล้ว นำไปวางส่งในแชท LINE ได้เลย');
+  });
+
+  // PDF / Print
+  document.getElementById('btnBriefPdf').addEventListener('click', () => window.print());
+
+  // Dynamic on-demand JPG export (loads html2canvas only when clicked)
+  function loadHtml2Canvas() {
+    if (typeof window.html2canvas === 'function') return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
     });
-    $(id).addEventListener('change', recalc);
-  });
-  document.querySelectorAll('input[name="musicPayOption"]').forEach(r => r.addEventListener('change', () => {
-    delete $('musicPaidAmount').dataset.touched;
-    recalc();
-  }));
-
-  $('musicRefInput').addEventListener('change', e => {
-    state.refFiles = Array.from(e.target.files || []);
-    $('musicRefGrid').innerHTML = state.refFiles.map(f => {
-      const isImg = f.type.startsWith('image/');
-      const u = isImg ? URL.createObjectURL(f) : '';
-      return `<div class="pitem">${isImg ? `<img src="${u}" alt="${esc(f.name)}">` : '<div style="font-size:24px;padding:12px 0">🎵</div>'}<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</div></div>`;
-    }).join('');
-    recalc();
-  });
-
-  $('musicSlipInput').addEventListener('change', e => {
-    state.slipFile = (e.target.files || [])[0] || null;
-    $('musicSlipStatus').textContent = state.slipFile ? `✓ แนบไฟล์สลิป: ${state.slipFile.name}` : '';
-    recalc();
-  });
-
-  async function dispatchMusicLine() {
-    recalc();
-    const txt = $('generatedMusicText').value;
-    await copyText(txt);
-    toast('คัดลอกบรีฟเพลงแล้ว กำลังเปิดแชท LINE OA: @919zkplo');
-    window.open(SHOP.lineMsg + encodeURIComponent(txt), '_blank', 'noopener');
   }
+  async function exportBriefJpg(btn) {
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'กำลังสร้าง JPG...';
+    try {
+      await loadHtml2Canvas();
+      const canvas = await window.html2canvas(form, {
+        scale: 2,
+        useCORS: false,
+        allowTaint: false,
+        backgroundColor: '#e8edf3',
+        logging: false
+      });
+      const url = canvas.toDataURL('image/jpeg', 0.94);
+      const a = document.createElement('a');
+      const safe = (jobNoEl.value || 'miximage-brief').replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.href = url;
+      a.download = `${safe}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast('เซฟไฟล์ JPG เรียบร้อย ส่งแนบในแชท LINE ได้เลย');
+    } catch {
+      toast('ไม่สามารถสร้างรูปได้ กรุณากด “PDF / พิมพ์” หรือ “คัดลอกสรุป” ส่ง LINE แทนครับ', 3400);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = old;
+    }
+  }
+  document.getElementById('btnBriefJpg').addEventListener('click', e => exportBriefJpg(e.currentTarget));
+  document.getElementById('btnBriefJpgBottom').addEventListener('click', e => exportBriefJpg(e.currentTarget));
 
-  $('musicOrderForm').addEventListener('submit', e => { e.preventDefault(); dispatchMusicLine(); });
-  $('sendMusicLineBtn').addEventListener('click', dispatchMusicLine);
-  $('copyPpBtn').addEventListener('click', async () => {
-    const ok = await copyText(SHOP.promptpay);
-    toast(ok ? 'คัดลอกเลขพร้อมเพย์ 0815921229 แล้ว' : '081-592-1229');
-  });
-
-  /* ---------- Init ---------- */
-  $('brandLogo').src = src('assets/images/logo-audio.jpg?v=3');
-  $('heroLogo').src = src('assets/images/logo-audio.jpg?v=3');
-  $('oaAvatar').src = SHOP.avatar;
-  renderPlaylist(0);
-  const names = ITEMS.map(p => p.en);
-  $('track').innerHTML = names.concat(names).map(n => `<span>${esc(n)}</span>`).join('');
-  $('modeNote').textContent = NOTES.brand;
-  renderFilters();
-  render();
-  recalc();
+  initBriefDefaults();
+  bindZoom(document);
+  bindYouTubeLite(document);
 })();
 </script>
 </body>
