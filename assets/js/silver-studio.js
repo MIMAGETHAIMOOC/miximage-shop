@@ -32,7 +32,11 @@ window.MIX_CONFIG = {
     sacredKoiLotus: 'https://s.imgz.io/2026/12/19/sacred-koi-lotus-goldbbe234945b20dfce.jpg',
     sacredEightHorses: 'https://s.imgz.io/2026/12/19/sacred-eight-horsesc1c26e56d26c3c0b.jpg',
     sacredGaneshaPastel: 'https://s.imgz.io/2026/12/19/sacred-ganesha-pastelefd7c2d64475f486.jpg',
-    sacredBuddhaGold: 'https://s.imgz.io/2026/12/19/sacred-buddha-gold-frameb28ef68b43f5b5f6.jpg'
+    sacredBuddhaGold: 'https://s.imgz.io/2026/12/19/sacred-buddha-gold-frameb28ef68b43f5b5f6.jpg',
+    idPhotoFile100: 'https://s.imgz.io/2026/12/19/id-photo-file-1005408b0fc2a74ad61.jpg',
+    idPhotoPrint120: 'https://s.imgz.io/2026/12/19/id-photo-print-120d694421636ee7015.jpg',
+    idPhotoCombo150: 'https://s.imgz.io/2026/12/19/id-photo-combo-15088990b49dc8f22d4.jpg',
+    idPhotoCivilUniform: 'https://s.imgz.io/2026/12/19/id-photo-civil-uniform2fa53b89dac4c312.jpg'
   }
 };
 
