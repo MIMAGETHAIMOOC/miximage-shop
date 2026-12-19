@@ -728,6 +728,7 @@ section.sec { padding-top: 44px; scroll-margin-top: 76px; }
   border-bottom: 1px solid rgba(15, 22, 34, 0.24);
 }
 .mcard-media.wide { aspect-ratio: 16 / 9; }
+.mcard-media.portrait { aspect-ratio: 2 / 3; }
 .mcard-media img {
   width: 100%;
   height: 100%;

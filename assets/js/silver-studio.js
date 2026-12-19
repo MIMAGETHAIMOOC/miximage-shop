@@ -24,7 +24,15 @@ window.MIX_CONFIG = {
     artRestorePair: 'https://s.imgz.io/2026/12/19/art-restore-family-pair78a335eda139339d.jpg',
     artPhotoMerge: 'https://s.imgz.io/2026/12/19/art-photo-merge-couplef3bccaf2bfa3f577.jpg',
     artRestoreBw: 'https://s.imgz.io/2026/12/19/art-restore-bw-to-color9ec9596695584a16.jpg',
-    artAiSkin: 'https://s.imgz.io/2026/12/19/art-ai-skin-rescue3f2a140cb59ca458.jpg'
+    artAiSkin: 'https://s.imgz.io/2026/12/19/art-ai-skin-rescue3f2a140cb59ca458.jpg',
+    sacredWaterfall: 'https://s.imgz.io/2026/12/19/sacred-waterfall-fengshui27a50d0f7245c7fe.jpg',
+    sacredPeacocks: 'https://s.imgz.io/2026/12/19/sacred-peacocks-peoniesbbd6dc31c9855c98.jpg',
+    sacredThaoWessuwan: 'https://s.imgz.io/2026/12/19/sacred-thao-wessuwan3d9bf7ed4281b897.jpg',
+    sacredWhiteHorse: 'https://s.imgz.io/2026/12/19/sacred-white-horse-gold8d43ec6af5dfa8ff.jpg',
+    sacredKoiLotus: 'https://s.imgz.io/2026/12/19/sacred-koi-lotus-goldbbe234945b20dfce.jpg',
+    sacredEightHorses: 'https://s.imgz.io/2026/12/19/sacred-eight-horsesc1c26e56d26c3c0b.jpg',
+    sacredGaneshaPastel: 'https://s.imgz.io/2026/12/19/sacred-ganesha-pastelefd7c2d64475f486.jpg',
+    sacredBuddhaGold: 'https://s.imgz.io/2026/12/19/sacred-buddha-gold-frameb28ef68b43f5b5f6.jpg'
   }
 };
 
