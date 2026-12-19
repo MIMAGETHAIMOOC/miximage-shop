@@ -19,7 +19,7 @@ window.MIX_CONFIG = {
   media: {
     logo: 'https://s.imgz.io/2026/12/19/miximage-logo-nattanont6f3e8774f2979151.png',
     faviconIcon: 'https://s.imgz.io/2026/12/19/miximage-favicon-icon4324efb5c3f3f015.jpg',
-    ogBanner: 'https://s.imgz.io/2026/12/19/miximage-og-banner0d13dc81849a2f8e.jpg',
+    ogBanner: 'https://s.imgz.io/2026/12/19/miximage-og-1200x630e247381052b15f15.jpg',
     lineQr: 'https://s.imgz.io/2026/12/19/miximage-line-qrcbbf69567027913a.png',
     audioPipeline1: 'https://s.imgz.io/2026/12/19/audio-ai-pipeline-1cf1cc5815be90b8c.jpg',
     audioMastering2: 'https://s.imgz.io/2026/12/19/audio-zeroday-mastering-21e21eac19ef5e6e5.jpg',
